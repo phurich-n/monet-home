@@ -1,0 +1,5 @@
+@import "tailwindcss";
+
+/* โทเคนทั้งหมดต้องมาจาก DESIGN.md (ADR-0009) หลัง visual-designer เผยแพร่แล้ว ห้ามเดาค่าเอง */
+@theme {
+}
