@@ -1,0 +1,22 @@
+# deps / build
+node_modules/
+dist/
+coverage/
+.vite/
+
+# env / secrets
+.env
+.env.*
+!.env.example
+*.pem
+.vercel/
+
+# local tooling
+.claude/settings.local.json
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Monet's raw photos and clips stay local (privacy + size): only cleaned exports in public/ are committed
+references/my-cat/*
+!references/my-cat/README.md

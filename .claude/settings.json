@@ -1,0 +1,30 @@
+{
+  "env": {
+    "CLAUDE_AUTOCOMPACT_PCT_OVERRIDE": "50"
+  },
+  "hooks": {
+    "PreCompact": [
+      {
+        "matcher": "auto|manual",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo 'Keep in the summary: the current PLAN.md phase and task, every open owner question, agents and branches in flight with their status, and any decision not yet written to a file. Everything already in CLAUDE.md, PLAN.md, docs/ or GLOSSARY.md can be referenced by path instead of repeated.'"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "startup|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/session-handoff.sh\"",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}
