@@ -20,3 +20,6 @@ Thumbs.db
 # Monet's raw photos and clips stay local (privacy + size): only cleaned exports in public/ are committed
 references/my-cat/*
 !references/my-cat/README.md
+
+# agent worktrees
+.claude/worktrees/

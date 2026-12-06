@@ -39,7 +39,7 @@ The stage always has `touch-action: none`, because browsers decide on scrolling 
 - **Active in moods**: `idle`, `happy`. In `sleeping`, the first stroke wakes her (see §4). In other moods strokes are ignored and the cursor shows "not now."
 - **Rules**:
   - Head or chin stroke: affection +1. 3 strokes within 2 s → `happy`. Continued strokes hold `happy` and refresh its timer.
-  - Belly stroke: affection +1 and belly counter +1. Each visit picks a hidden **belly tolerance** at random, 3–5 strokes. Under the tolerance she plays along (`happy`, "belly-up" copy). Over it → `annoyed` for 4 s, affection −5, petting locked while annoyed. The belly counter resets after 6 s without a belly stroke.
+  - Belly stroke: affection +1 and belly counter +1. Each visit picks a hidden **belly tolerance** at random, 3–5 strokes. Under the tolerance she plays along (`happy`, "belly-up" copy). Over it → `annoyed` for 4 s, affection −5 (net; the over-tolerance stroke gives no +1), petting locked while annoyed. The belly counter resets after 6 s without a belly stroke.
 - **Feedback**: a speech bubble line per stroke-burst (max 1 line / 1.5 s). Small hearts float from the stroke point (none under reduced motion). Purr sound plays if unmuted.
 
 ### 3.2 Feed (feed)
@@ -87,6 +87,8 @@ Mood ids are kebab-case and become asset names: `public/moods/<mood-id>.webp` (W
 Not used as moods in v1: grooming (folded into `happy`), and the clip `igexport-C8WiHgOJlol.mp4` (embedded IG captions, handheld, 720p). `igexport-Df1iIEtFBCP.jpg`, `igexport-DR9XadiCdWy-4.jpg` and `igexport-C8KRrKkh5Q5.jpg` appear in the gallery only.
 
 **Transitions** take priority: `annoyed` > `eating` > `play-*` > `happy` > `curious` > `idle`. The one exception is a treat, which always ends `annoyed` (→ `eating`). Only one timer runs at a time. A new mood cancels the previous timer. The idle timer (45 s → `yawn`) pauses while the tab is hidden.
+
+**Idle line trigger** (decided by the lead after the B2 review): the `idle (rotate)` line is shown each time she returns to `idle` from another mood, never on first load.
 
 **Affection meter** (0–100, shown as a heart bar labeled "ความรัก"):
 - Starts at 20 on the first visit. Saved values are restored on later visits.
@@ -217,7 +219,8 @@ The `btn.lang` row is read by column = current locale: on the Thai page the togg
 - Haptics.
 - More toys or treats.
 
-## 9. Open questions (owner) — recommended default in **bold**
+## 9. Open questions
+<!-- 2026-12-06: owner accepted the defaults for Q9 (English copy approved as written, adjust after an English-speaker playtest) and Q10 (no browser-language auto-detect; Thai first for everyone). All questions are now decided. --> (owner) — recommended default in **bold**
 
 1. **UI language: Decided** (owner, 2026-12-06): a Thai/English toggle. Thai is the default on first visit; the choice is remembered (§2, §5, §6, §7).
 2. **Monet's pronoun/voice: Decided** (owner, 2026-12-06): ชั้น in Thai, playful; "I" in English (§5).
