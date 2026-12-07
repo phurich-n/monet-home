@@ -6,16 +6,16 @@ Last updated: 2026-12-07
 
 ## Where we are
 - Owner said: run the whole pipeline to the end without stopping at owner gates. **Production deploy still needs an explicit owner OK.**
-- Done and on `main` (pushed): B1..B8 (CAT-9..17), all QA-passed. Checkpoint A (owner playtest): owner can run `bun run dev`; not blocking.
+- Done and on `main` (pushed): B1..B9 (CAT-9..18), all QA-passed. Purr file missing: owner must supply `public/assets/sound/purr.mp3`.
 - Board statuses: To Do / In Progress / Done only (no In Review). Transitions: 11 / 21 / 31.
 - Rules: Thai Jira + code comments; commits `Refs: CAT-<n>`, branch `feature/cat-<n>-<slug>`; `modern-web-guidance` mandatory for HTML/CSS/client JS.
 - Sandbox: engineer subagents cannot run git in the main checkout, so the lead does the ff-merge + push after QA passes, then removes the worktree and branch.
 
 ## In flight
-- B9 CAT-18 (persistence, welcome back, sound) next.
+- B13 CAT-19 (language toggle, html lang) next.
 
 ## Next actions (in order)
-1. B9 CAT-18, B13 CAT-19, B10 CAT-20, B11 CAT-21, B12 CAT-22, then release preview.
+1. B13 CAT-19, B10 CAT-20, B11 CAT-21, B12 CAT-22, then release preview.
 2. `release-engineer`: preview only. Fix before deploy: meta description, robots.txt, absolute `og:image` URL.
 
 ## Carry-over notes
