@@ -55,35 +55,35 @@ export function PlayScene() {
         <LanguageToggle lang={lang} onToggle={(next) => dispatch({ type: "setLang", lang: next })} />
       </div>
       <section id="play" className="mx-auto flex w-full max-w-lg flex-col gap-stack px-gutter py-section">
-      <AffectionMeter affection={affection} peakSeen={peakSeen} lang={lang} />
-      <Stage
-        mood={mood}
-        lang={lang}
-        hearts={hearts}
-        boxRef={stageRef}
-        dropHint={treatOver}
-        onStroke={pet}
-        onActivity={() => dispatch({ type: "activity" })}
-        onHeartDone={(id) => setHearts((prev) => prev.filter((h) => h.id !== id))}
-      >
-        <ToyProps mood={mood} line={line} />
-        {burst && <PeakBurst onDone={() => setBurst(false)} />}
-      </Stage>
-      <SpeechBubble line={line} lang={lang} />
-      <ZoneChips lang={lang} onStroke={(zone) => pet(zone, zoneCenter(zone))} />
-      <div className="flex flex-wrap justify-center gap-stack">
-        <TreatButton
+        <AffectionMeter affection={affection} peakSeen={peakSeen} lang={lang} />
+        <Stage
+          mood={mood}
           lang={lang}
-          treatsLeft={treatsLeft}
-          minutesUntilTreat={minutesUntilTreat}
-          stageRef={stageRef}
-          onFeed={() => dispatch({ type: "treat" })}
-          onOverStage={setTreatOver}
-        />
-        <PompomButton lang={lang} onToss={() => dispatch({ type: "toy", toy: "pompom" })} />
-        <WandButton lang={lang} stageRef={stageRef} onWiggle={() => dispatch({ type: "toy", toy: "wand" })} />
-        <SoundToggle lang={lang} muted={muted} onToggle={() => dispatch({ type: "setMuted", muted: !muted })} />
-      </div>
+          hearts={hearts}
+          boxRef={stageRef}
+          dropHint={treatOver}
+          onStroke={pet}
+          onActivity={() => dispatch({ type: "activity" })}
+          onHeartDone={(id) => setHearts((prev) => prev.filter((h) => h.id !== id))}
+        >
+          <ToyProps mood={mood} line={line} />
+          {burst && <PeakBurst onDone={() => setBurst(false)} />}
+        </Stage>
+        <SpeechBubble line={line} lang={lang} />
+        <ZoneChips lang={lang} onStroke={(zone) => pet(zone, zoneCenter(zone))} />
+        <div className="flex flex-wrap justify-center gap-stack">
+          <TreatButton
+            lang={lang}
+            treatsLeft={treatsLeft}
+            minutesUntilTreat={minutesUntilTreat}
+            stageRef={stageRef}
+            onFeed={() => dispatch({ type: "treat" })}
+            onOverStage={setTreatOver}
+          />
+          <PompomButton lang={lang} onToss={() => dispatch({ type: "toy", toy: "pompom" })} />
+          <WandButton lang={lang} stageRef={stageRef} onWiggle={() => dispatch({ type: "toy", toy: "wand" })} />
+          <SoundToggle lang={lang} muted={muted} onToggle={() => dispatch({ type: "setMuted", muted: !muted })} />
+        </div>
       </section>
     </>
   );
