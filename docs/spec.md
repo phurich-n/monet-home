@@ -135,6 +135,9 @@ Not used as moods in v1: grooming (folded into `happy`), and the clip `igexport-
 | zone.head / chin / belly | ลูบหัว / เกาคาง / ลูบพุง | Pet head / Scratch chin / Rub belly |
 | meter.label | ความรัก {v}/100 | Affection {v}/100 |
 | gallery.title | อัลบั้มโมเน่ | Monet's photos |
+| lightbox.close | ปิด | Close |
+| lightbox.prev | รูปก่อนหน้า | Previous photo |
+| lightbox.next | รูปถัดไป | Next photo |
 | about.title | รู้จักโมเน่ | Meet Monet |
 | about.body | เคยเป็นแมวจร ตอนนี้ซน ขี้อ้อน และชอบนอนหงาย ชอบขนมแมวเลียที่สุด ชอบให้ลูบหัวกับเกาคาง แต่พุงห้ามนานนะ | Once a stray, now mischievous, clingy, and always sleeping belly-up. Her favorite: lickable treats. Head pats and chin scratches are welcome. The belly? Briefly. |
 | footer.line | ทำด้วยความรักให้โมเน่ | Made with love for Monet |
