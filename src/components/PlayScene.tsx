@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import type { HitZone } from "../engine/types";
 import { useMonet } from "../hooks/useMonet";
+import { usePurr } from "../hooks/usePurr";
 import { AffectionMeter } from "./AffectionMeter";
 import { PeakBurst } from "./PeakBurst";
 import { zoneCenter } from "./petting";
+import { SoundToggle } from "./SoundToggle";
 import { SpeechBubble } from "./SpeechBubble";
 import { type Heart, Stage } from "./Stage";
 import { PompomButton, WandButton } from "./ToyButtons";
@@ -14,7 +16,8 @@ import { ZoneChips } from "./ZoneChips";
 const MAX_HEARTS = 8;
 
 export function PlayScene() {
-  const { mood, affection, peakSeen, line, lang, treatsLeft, minutesUntilTreat, dispatch } = useMonet();
+  const { mood, affection, peakSeen, line, lang, treatsLeft, minutesUntilTreat, muted, dispatch } = useMonet();
+  usePurr(line, muted);
   const [hearts, setHearts] = useState<readonly Heart[]>([]);
   const nextHeart = useRef(0);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -73,6 +76,7 @@ export function PlayScene() {
         />
         <PompomButton lang={lang} onToss={() => dispatch({ type: "toy", toy: "pompom" })} />
         <WandButton lang={lang} stageRef={stageRef} onWiggle={() => dispatch({ type: "toy", toy: "wand" })} />
+        <SoundToggle lang={lang} muted={muted} onToggle={() => dispatch({ type: "setMuted", muted: !muted })} />
       </div>
     </section>
   );

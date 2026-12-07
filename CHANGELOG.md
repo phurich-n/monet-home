@@ -6,6 +6,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions: [Sem
 ## [Unreleased]
 
 ### Added
+- Sound toggle: a round button (muted by default, remembered across visits) turns Monet's purr on for successful pets; the purr file `public/assets/sound/purr.mp3` is not in the repo yet, so nothing plays until it is added.
 - Peak moment: the first time affection reaches 100 sparkles burst from Monet, the meter turns lemon with a sparkle, and she falls asleep with her trust line (no burst with reduced motion). She now also says a random "idle" line each time she settles back to idle from another mood.
 - Toys: "Toss pompom" arcs a pompom off the stage and Monet brings it back (affection +2); "Wiggle wand" (tap, Enter, Space, or drag it across the stage and change direction 3 times) makes her swat at it (affection +2); each toy has a 1.5 s cooldown and the arc is not shown with reduced motion.
 - Treats: tap/click the treat button (or Enter/Space), or drag it onto the stage, to feed Monet (affection +3); the button shows how many are left, and when the 3-per-10-minutes limit is used up it reads "No treats. Back in N min" and she says she is full.
