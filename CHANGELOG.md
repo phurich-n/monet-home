@@ -6,6 +6,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions: [Sem
 ## [Unreleased]
 
 ### Added
+- The browser tab title and the search description now follow the page language (Thai by default, English after the toggle).
+- The play scene now has a name for screen readers ("Play with Monet") and shows a focus ring when the hero button moves keyboard focus to it.
+- Gallery thumbnails now load small 480/800 px copies of each photo (about 350 KB instead of 2 MB for all 11); the lightbox still opens the full-size photo.
+- The page now fully paints before the web fonts arrive (fonts no longer block the first render).
 - Gallery: an album of Monet's 11 photos (2 columns on phones, 3 from 768 px); tap, click, Enter or Space opens a lightbox with a "3 / 11" counter, close and previous/next buttons, Esc, arrow keys and swipe; focus stays inside and returns to the photo you opened; a photo that fails to load shows "Photo didn't load" instead.
 - Hero, About and footer: the page now opens with Monet's name (with a yellow highlighter stripe and モネ), a one-line intro, her photo on a pink panel and a "Play with Monet" button that scrolls down to the play scene (instantly with reduced motion); the language toggle moved into the hero and stays the first Tab stop; a "Meet Monet" card and a one-line footer with a paw close the page.
 - Language toggle: a pill at the top right switches the whole page between Thai and English in place (copy, alt text, buttons, meter label, speech lines); the choice is remembered, and `<html lang>` now follows it.
