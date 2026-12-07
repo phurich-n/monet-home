@@ -105,7 +105,11 @@ export function useMonet(): UseMonet {
     document.documentElement.lang = monet.lang;
     // title และ meta description ตามภาษาเดียวกัน (ค่าเริ่มต้น th อยู่ใน index.html)
     document.title = t(monet.lang, "meta.title");
-    document.querySelector('meta[name="description"]')?.setAttribute("content", t(monet.lang, "meta.description"));
+    const title = t(monet.lang, "meta.title");
+    const description = t(monet.lang, "meta.description");
+    document.querySelector('meta[name="description"]')?.setAttribute("content", description);
+    document.querySelector('meta[property="og:title"]')?.setAttribute("content", title);
+    document.querySelector('meta[property="og:description"]')?.setAttribute("content", description);
   }, [monet.lang]);
 
   return {
