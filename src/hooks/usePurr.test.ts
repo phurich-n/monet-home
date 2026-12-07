@@ -14,7 +14,9 @@ describe("usePurr", () => {
 
   it("plays only for a new pet line when unmuted, and survives a missing file", () => {
     const play = vi.fn(() => Promise.reject(new Error("no file")));
-    vi.stubGlobal("Audio", vi.fn(function () { return { play, currentTime: 0 }; }));
+    const pause = vi.fn();
+    const ctor = vi.fn(function () { return { play, pause, currentTime: 0 }; });
+    vi.stubGlobal("Audio", ctor);
     const root = createRoot(document.createElement("div"));
     const Probe = ({ l, m }: { l: Line | null; m: boolean }) => (usePurr(l, m), null);
     const show = (l: Line | null, m: boolean) => act(() => root.render(createElement(Probe, { l, m })));
@@ -26,6 +28,14 @@ describe("usePurr", () => {
     expect(play).toHaveBeenCalledTimes(1);
     show(line(4, "annoyed"), false);
     expect(play).toHaveBeenCalledTimes(1);
+    show(line(5, "happy.belly"), false);
+    expect(play).toHaveBeenCalledTimes(2);
+    expect(ctor).toHaveBeenCalledTimes(1); // สร้าง Audio ครั้งเดียวแล้วใช้ซ้ำ
+    expect(pause).not.toHaveBeenCalled();
+    show(line(5, "happy.belly"), true); // ปิดเสียงระหว่างเล่น → หยุด
+    expect(pause).toHaveBeenCalledTimes(1);
+    show(line(5, "happy.belly"), false);
+    act(() => root.unmount());
     act(() => root.unmount());
   });
 });

@@ -18,7 +18,6 @@ export function SoundToggle({ lang, muted, onToggle }: SoundToggleProps) {
       type="button"
       onClick={onToggle}
       aria-label={label}
-      title={label}
       className="flex size-tap cursor-pointer select-none items-center justify-center rounded-pill border-2 border-border bg-surface text-text shadow-sticker transition-[translate,box-shadow] duration-(--duration-fast) ease-pop hover:shadow-sticker-lg active:bg-surface-pressed active:shadow-sticker-pressed motion-safe:hover:-translate-px motion-safe:active:translate-x-0.5 motion-safe:active:translate-y-0.5"
     >
       <svg viewBox="0 0 24 24" aria-hidden="true" className="size-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

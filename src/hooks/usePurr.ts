@@ -12,6 +12,12 @@ export function usePurr(line: Line | null, muted: boolean): void {
   const audio = useRef<HTMLAudioElement | null>(null);
   const lastId = useRef(line?.id);
 
+  // ปิดเสียงระหว่าง purr กำลังเล่นต้องหยุดทันที และหยุดตอน unmount ด้วย
+  useEffect(() => {
+    if (muted) audio.current?.pause();
+  }, [muted]);
+  useEffect(() => () => audio.current?.pause(), []);
+
   useEffect(() => {
     if (!line || line.id === lastId.current) return;
     lastId.current = line.id;
