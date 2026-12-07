@@ -135,6 +135,7 @@ Border (plain custom properties, outside the Tailwind namespaces; in classes use
 | `--animate-pop` | `pop 200ms var(--ease-pop) both` | mood swap; `@keyframes pop { from { transform: scale(0.94) } to { transform: scale(1) } }`, **transform-origin `50% 32%`** (the head anchor) |
 | `--animate-bubble-in` | `bubble-in 250ms var(--ease-soft) both` | new bubble line; `from { opacity:0; transform: translateY(4px) } to { opacity:1; transform:none }` |
 | `--animate-heart-float` | `heart-float 900ms var(--ease-soft) forwards` | floating heart; `from { opacity:1; transform: translateY(0) scale(.8) } to { opacity:0; transform: translateY(-48px) scale(1.1) }` |
+| `--animate-pompom-arc` | `pompom-arc 900ms linear forwards` | pompom thrown off the stage (B7): keyframes `0% translate(0,0)`, `45% translate(300%,-450%) rotate(180deg)`, `100% translate(800%,-250%) rotate(360deg)` (% of the 48 px pompom, ease-out then ease-in); not rendered under reduced motion |
 
 `--duration-*` are plain custom properties (no Tailwind namespace). **Reduced motion** (`prefers-reduced-motion: reduce`): `--animate-*` become `none`, the mood swap is an instant replace, hearts and the pompom arc are not rendered, hover/press changes are colour/shadow only with no transform, transitions are `0ms`. Nothing loops or floats continuously.
 
@@ -320,3 +321,4 @@ Size note: `monet-sofa-yawn.webp` (353 KB) is 3 KB over the 350 KB goal; its sof
 | 2026-12-06 | V6: cartoon Monet SVGs, favicon set and a 1200x630 OG image; gate waived, no owner sign-off yet |
 | 2026-12-06 | Decision: squash-on-stroke not adopted for v1 |
 | 2026-12-07 | B3 (Frontend): stage size is `width: min(100%, 70dvh * 4 / 5)` + `aspect-ratio: 4 / 5` (a plain `max-height` would not shrink the width); no token or visual change |
+| 2026-12-07 | B7 (Frontend): added `--animate-pompom-arc` (pompom throw arc, 48 px `pompom.svg` + `motion-lines.svg` from the stage bottom-left); `wand.svg` drawn on the stage in `play-wand` (bottom-right, 40% stage width, no rotation); pompom and wand buttons use the secondary pill |

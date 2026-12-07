@@ -28,6 +28,7 @@ export const CONSTANTS = {
   // play
   toyCooldownMs: 1_500,
   wiggleDirectionChanges: 3, // UI ใช้นับ 1 wiggle จากการลากไม้
+  wiggleTravelPx: 24, // ต้องลากสวนทางอย่างน้อยเท่านี้ถึงนับว่าเปลี่ยนทิศ (กันมือสั่น)
 
   // mood durations
   idleToYawnMs: 45_000,

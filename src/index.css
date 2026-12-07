@@ -76,6 +76,7 @@
   --animate-pop: pop 200ms var(--ease-pop) both;
   --animate-bubble-in: bubble-in 250ms var(--ease-soft) both;
   --animate-heart-float: heart-float 900ms var(--ease-soft) forwards;
+  --animate-pompom-arc: pompom-arc 900ms linear forwards;
 
   @keyframes pop {
     from { transform: scale(0.94); }
@@ -84,6 +85,12 @@
   @keyframes bubble-in {
     from { opacity: 0; transform: translateY(4px); }
     to { opacity: 1; transform: none; }
+  }
+  /* โค้งขึ้นแล้วหลุดขอบเวทีด้านขวา; translate เป็น % ของตัวปอมปอมเองเพื่อไม่ผูกกับพิกเซลของเวที */
+  @keyframes pompom-arc {
+    0% { transform: translate(0, 0) rotate(0deg); animation-timing-function: ease-out; }
+    45% { transform: translate(300%, -450%) rotate(180deg); animation-timing-function: ease-in; }
+    100% { transform: translate(800%, -250%) rotate(360deg); }
   }
   @keyframes heart-float {
     from { opacity: 1; transform: translateY(0) scale(0.8); }
@@ -151,6 +158,7 @@
     --animate-pop: none;
     --animate-bubble-in: none;
     --animate-heart-float: none;
+    --animate-pompom-arc: none;
     --duration-fast: 0ms;
     --duration-pop: 0ms;
     --duration-slow: 0ms;

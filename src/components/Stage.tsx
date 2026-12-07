@@ -21,9 +21,11 @@ interface StageProps {
   readonly boxRef: React.RefObject<HTMLDivElement | null>;
   /** กำลังลากขนมอยู่เหนือเวที: ขึ้นกรอบเส้นประบอกว่าปล่อยตรงนี้ได้ (ไม่พึ่งสีอย่างเดียว) */
   readonly dropHint: boolean;
+  /** ชั้นของเล่นที่วาดทับ (อยู่ใต้ชั้นรับ pointer) */
+  readonly children?: React.ReactNode;
 }
 
-export function Stage({ mood, lang, hearts, onStroke, onActivity, onHeartDone, boxRef, dropHint }: StageProps) {
+export function Stage({ mood, lang, hearts, onStroke, onActivity, onHeartDone, boxRef, dropHint, children }: StageProps) {
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
   const [overZone, setOverZone] = useState(false);
   const tracker = useRef(createStrokeTracker());
@@ -135,6 +137,7 @@ export function Stage({ mood, lang, hearts, onStroke, onActivity, onHeartDone, b
           />
         </span>
       ))}
+      {children}
       {/* ชั้นรับ pointer ไม่โฟกัสได้: เส้นทางคีย์บอร์ดคือ zone chip (spec §6) */}
       <div
         className={`absolute inset-0 select-none ${cursor}`}

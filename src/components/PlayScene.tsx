@@ -5,6 +5,8 @@ import { AffectionMeter } from "./AffectionMeter";
 import { zoneCenter } from "./petting";
 import { SpeechBubble } from "./SpeechBubble";
 import { type Heart, Stage } from "./Stage";
+import { PompomButton, WandButton } from "./ToyButtons";
+import { ToyProps } from "./ToyProps";
 import { TreatButton } from "./TreatButton";
 import { ZoneChips } from "./ZoneChips";
 
@@ -42,10 +44,12 @@ export function PlayScene() {
         onStroke={pet}
         onActivity={() => dispatch({ type: "activity" })}
         onHeartDone={(id) => setHearts((prev) => prev.filter((h) => h.id !== id))}
-      />
+      >
+        <ToyProps mood={mood} line={line} />
+      </Stage>
       <SpeechBubble line={line} lang={lang} />
       <ZoneChips lang={lang} onStroke={(zone) => pet(zone, zoneCenter(zone))} />
-      <div className="flex justify-center">
+      <div className="flex flex-wrap justify-center gap-stack">
         <TreatButton
           lang={lang}
           treatsLeft={treatsLeft}
@@ -54,6 +58,8 @@ export function PlayScene() {
           onFeed={() => dispatch({ type: "treat" })}
           onOverStage={setTreatOver}
         />
+        <PompomButton lang={lang} onToss={() => dispatch({ type: "toy", toy: "pompom" })} />
+        <WandButton lang={lang} stageRef={stageRef} onWiggle={() => dispatch({ type: "toy", toy: "wand" })} />
       </div>
     </section>
   );
