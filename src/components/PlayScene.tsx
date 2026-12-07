@@ -19,7 +19,7 @@ export function PlayScene() {
     if (mood === "annoyed") setHearts([]);
   }, [mood]);
 
-  const pet =(zone: HitZone, at: { x: number; y: number }) => {
+  const pet = (zone: HitZone, at: { x: number; y: number }) => {
     dispatch({ type: "stroke", zone });
     // หัวใจเฉพาะตอนลูบได้จริง และไม่มีเมื่อ reduced motion (animationend ไม่ยิงด้วย จึงไม่ render เลย)
     if (mood !== "idle" && mood !== "happy") return;
