@@ -18,7 +18,6 @@ export function Gallery({ lang }: { readonly lang: Locale }) {
   // รูปที่โหลดไม่สำเร็จ (thumbnail หรือในลายบ็อกซ์) แสดง img.error แทน
   const [failed, setFailed] = useState<ReadonlySet<string>>(new Set());
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const closeRef = useRef<HTMLButtonElement>(null);
   const openerRef = useRef<HTMLButtonElement | null>(null);
   const swipeStart = useRef<{ x: number; y: number } | null>(null);
 
@@ -26,8 +25,8 @@ export function Gallery({ lang }: { readonly lang: Locale }) {
   useEffect(() => {
     const dialog = dialogRef.current;
     if (index !== null && dialog && !dialog.open) {
+      // โฟกัสเริ่มต้นไปที่ปุ่มปิดเอง (ปุ่มแรกที่โฟกัสได้ใน dialog)
       dialog.showModal();
-      closeRef.current?.focus();
     }
   }, [index]);
 
@@ -133,7 +132,7 @@ export function Gallery({ lang }: { readonly lang: Locale }) {
                   className="lightbox-img block h-auto w-auto rounded-photo border-2 border-surface shadow-sticker-lg"
                 />
               )}
-              <button ref={closeRef} type="button" aria-label={t(lang, "lightbox.close")} onClick={() => dialogRef.current?.close()} className={`${ICON_BUTTON} absolute -right-3 -top-3`}>
+              <button type="button" aria-label={t(lang, "lightbox.close")} onClick={() => dialogRef.current?.close()} className={`${ICON_BUTTON} absolute -right-3 -top-3`}>
                 <svg {...ICON_SVG}><path d="M6 6l12 12M18 6L6 18" /></svg>
               </button>
               <button type="button" aria-label={t(lang, "lightbox.prev")} aria-disabled={index === 0} onClick={() => step(-1)} className={`${ICON_BUTTON} absolute -left-3 top-1/2 -mt-5.5`}>
