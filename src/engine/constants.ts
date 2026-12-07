@@ -9,6 +9,9 @@ export const CONSTANTS = {
   decayIntervalMs: 60_000,
   decayAmount: 1,
 
+  // hook ส่ง tick เข้าเอนจินทุกกี่ ms (timer ของ mood ละเอียดระดับวินาทีก็พอ)
+  tickIntervalMs: 1_000,
+
   // petting
   strokeTravelPx: 40, // UI ใช้นับ 1 stroke จากการลาก
   happyStrokeCount: 3,
