@@ -135,6 +135,7 @@ Border (plain custom properties, outside the Tailwind namespaces; in classes use
 | `--animate-pop` | `pop 200ms var(--ease-pop) both` | mood swap; `@keyframes pop { from { transform: scale(0.94) } to { transform: scale(1) } }`, **transform-origin `50% 32%`** (the head anchor) |
 | `--animate-bubble-in` | `bubble-in 250ms var(--ease-soft) both` | new bubble line; `from { opacity:0; transform: translateY(4px) } to { opacity:1; transform:none }` |
 | `--animate-heart-float` | `heart-float 900ms var(--ease-soft) forwards` | floating heart; `from { opacity:1; transform: translateY(0) scale(.8) } to { opacity:0; transform: translateY(-48px) scale(1.1) }` |
+| `--animate-sparkle-burst` | `sparkle-burst 1100ms var(--ease-soft) forwards` | peak moment only: six `sparkle.svg` 48 px fly out from the head (`translate(var(--dx), var(--dy))` in stage `cqw`, scale .4 to 1.1, fade out); not rendered under reduced motion (the lemon meter and the peak line remain) |
 | `--animate-pompom-arc` | `pompom-arc 900ms linear forwards` | pompom thrown off the stage (B7): keyframes `0% translate(0,0)`, `45% translate(35cqw,-60cqw) rotate(180deg)`, `100% translate(100cqw,-40cqw) rotate(360deg)` (cqw of the stage, which is an inline-size container, so the pompom always leaves the stage; ease-out then ease-in); not rendered under reduced motion |
 
 `--duration-*` are plain custom properties (no Tailwind namespace). **Reduced motion** (`prefers-reduced-motion: reduce`): `--animate-*` become `none`, the mood swap is an instant replace, hearts and the pompom arc are not rendered, hover/press changes are colour/shadow only with no transform, transitions are `0ms`. Nothing loops or floats continuously.
@@ -166,7 +167,7 @@ States: static (no hover/active). Empty: hint line (`stage.hint`).
 ### 3.3 Affection meter
 
 Pill track: face `--color-surface`, border ink 2 px, radius `--radius-pill`, height 28 px, shadow `--shadow-sticker`. Fill: `--color-heart` (sakura), same radius, width = value %, edge outlined ink 2 px. A 24 px `heart.svg` sits at the left end; the label "ความรัก {v}/100" is `--text-small` ink, above or beside (never inside the fill). `role="meter"` with `aria-valuenow/min/max`.
-States: default; **full (100, peak seen)**: fill `--color-lemon` and one `sparkle.svg` at the right end; value changes animate width over `--duration-slow` `--ease-soft` (instant under reduced motion). No hover or focus (not interactive).
+States: default; **full (100, peak seen)**: fill `--color-lemon` and one `sparkle.svg` at the right end that pops in (`--animate-pop`); value changes animate width over `--duration-slow` `--ease-soft` (instant under reduced motion). No hover or focus (not interactive).
 
 ### 3.4 Stage
 
@@ -322,3 +323,4 @@ Size note: `monet-sofa-yawn.webp` (353 KB) is 3 KB over the 350 KB goal; its sof
 | 2026-12-06 | Decision: squash-on-stroke not adopted for v1 |
 | 2026-12-07 | B3 (Frontend): stage size is `width: min(100%, 70dvh * 4 / 5)` + `aspect-ratio: 4 / 5` (a plain `max-height` would not shrink the width); no token or visual change |
 | 2026-12-07 | B7 (Frontend): added `--animate-pompom-arc` (pompom throw arc, 48 px `pompom.svg` + `motion-lines.svg` from the stage bottom-left); `wand.svg` drawn on the stage in `play-wand` (bottom-right, 40% stage width, no rotation); pompom and wand buttons use the secondary pill |
+| 2026-12-07 | B8 (Frontend): peak moment sparkle burst (`--animate-sparkle-burst`), meter sparkle pops in; no reduced-motion burst |

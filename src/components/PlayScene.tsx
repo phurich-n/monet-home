@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import type { HitZone } from "../engine/types";
 import { useMonet } from "../hooks/useMonet";
 import { AffectionMeter } from "./AffectionMeter";
+import { PeakBurst } from "./PeakBurst";
 import { zoneCenter } from "./petting";
 import { SpeechBubble } from "./SpeechBubble";
 import { type Heart, Stage } from "./Stage";
@@ -18,6 +19,17 @@ export function PlayScene() {
   const nextHeart = useRef(0);
   const stageRef = useRef<HTMLDivElement>(null);
   const [treatOver, setTreatOver] = useState(false);
+
+  // ประกายเฉพาะตอน peakSeen เปลี่ยน false → true ใน visit นี้ (โหลดมาที่ true แล้วไม่เล่น)
+  // reduced motion ไม่ render เลย เหลือแค่มิเตอร์เลมอนกับ line (ไม่มี animationend ให้รอ)
+  const [burst, setBurst] = useState(false);
+  const prevPeak = useRef(peakSeen);
+  useEffect(() => {
+    if (!prevPeak.current && peakSeen && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setBurst(true);
+    }
+    prevPeak.current = peakSeen;
+  }, [peakSeen]);
 
   // stroke ที่เกินความทนพุง (bellyTolerance) ยังสร้างหัวใจตอน mood เป็น happy/idle; พอเป็น annoyed ต้องเก็บทิ้ง
   useEffect(() => {
@@ -46,6 +58,7 @@ export function PlayScene() {
         onHeartDone={(id) => setHearts((prev) => prev.filter((h) => h.id !== id))}
       >
         <ToyProps mood={mood} line={line} />
+        {burst && <PeakBurst onDone={() => setBurst(false)} />}
       </Stage>
       <SpeechBubble line={line} lang={lang} />
       <ZoneChips lang={lang} onStroke={(zone) => pet(zone, zoneCenter(zone))} />

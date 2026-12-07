@@ -77,6 +77,7 @@
   --animate-bubble-in: bubble-in 250ms var(--ease-soft) both;
   --animate-heart-float: heart-float 900ms var(--ease-soft) forwards;
   --animate-pompom-arc: pompom-arc 900ms linear forwards;
+  --animate-sparkle-burst: sparkle-burst 1100ms var(--ease-soft) forwards;
 
   @keyframes pop {
     from { transform: scale(0.94); }
@@ -91,6 +92,12 @@
     0% { transform: translate(0, 0) rotate(0deg); animation-timing-function: ease-out; }
     45% { transform: translate(35cqw, -60cqw) rotate(180deg); animation-timing-function: ease-in; }
     100% { transform: translate(100cqw, -40cqw) rotate(360deg); }
+  }
+  /* ประกายพุ่งตอน peak moment: ใช้เฉพาะ transform + opacity และกะพริบครั้งเดียวไม่ซ้ำ (WCAG 2.3.1) */
+  @keyframes sparkle-burst {
+    from { opacity: 1; transform: translate(0, 0) scale(0.4); }
+    60% { opacity: 1; }
+    to { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.1); }
   }
   @keyframes heart-float {
     from { opacity: 1; transform: translateY(0) scale(0.8); }
@@ -160,6 +167,7 @@
     --animate-bubble-in: none;
     --animate-heart-float: none;
     --animate-pompom-arc: none;
+    --animate-sparkle-burst: none;
     --duration-fast: 0ms;
     --duration-pop: 0ms;
     --duration-slow: 0ms;

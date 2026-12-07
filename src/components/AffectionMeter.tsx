@@ -37,7 +37,7 @@ export function AffectionMeter({ affection, peakSeen, lang }: AffectionMeterProp
             } ${full ? "bg-highlight" : "bg-heart"}`}
           />
         </div>
-        {full && <img src="/assets/props/sparkle.svg" alt="" width={24} height={24} className="size-6 shrink-0" />}
+        {full && <img src="/assets/props/sparkle.svg" alt="" width={24} height={24} className="size-6 shrink-0 animate-pop" />}
       </div>
     </div>
   );
