@@ -125,6 +125,7 @@ describe("useMonet storage", () => {
     act(() => h.get().dispatch({ type: "setMuted", muted: false }));
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "null");
     expect(saved).toMatchObject({ lang: "th", muted: false, affection: 21 });
+    h.unmount();
   });
 
   it("keeps <html lang> in step with the locale: saved en, then setLang both ways", () => {
