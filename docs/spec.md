@@ -134,6 +134,7 @@ Not used as moods in v1: grooming (folded into `happy`), and the clip `igexport-
 | btn.lang.aria (accessible name, in the *other* language) | Switch to English | เปลี่ยนเป็นภาษาไทย |
 | zone.head / chin / belly | ลูบหัว / เกาคาง / ลูบพุง | Pet head / Scratch chin / Rub belly |
 | meter.label | ความรัก {v}/100 | Affection {v}/100 |
+| play.title | เล่นกับโมเน่ | Play with Monet |
 | gallery.title | อัลบั้มโมเน่ | Monet's photos |
 | lightbox.close | ปิด | Close |
 | lightbox.prev | รูปก่อนหน้า | Previous photo |
