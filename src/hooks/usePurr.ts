@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import type { Line } from "../engine/types";
 
-/** ไฟล์เสียงให้เจ้าของใส่เอง (ยังไม่มีใน repo); ถ้าไม่มีไฟล์ ปุ่มทำงานปกติแต่ไม่มีเสียง */
+/** ไฟล์เสียง purr ที่เจ้าของใส่ไว้; ถ้าโหลดไม่ได้ ปุ่มยังทำงานปกติแต่ไม่มีเสียง */
 export const PURR_SRC = "/assets/sound/purr.mp3";
 
 /**
