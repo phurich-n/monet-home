@@ -86,11 +86,11 @@
     from { opacity: 0; transform: translateY(4px); }
     to { opacity: 1; transform: none; }
   }
-  /* โค้งขึ้นแล้วหลุดขอบเวทีด้านขวา; translate เป็น % ของตัวปอมปอมเองเพื่อไม่ผูกกับพิกเซลของเวที */
+  /* โค้งขึ้นแล้วหลุดขอบเวทีด้านขวา; translate เป็น cqw ของเวที (stage-box เป็น size container) เพื่อให้หลุดขอบเวทีทุกขนาด ไม่ผูกกับขนาดปอมปอม */
   @keyframes pompom-arc {
     0% { transform: translate(0, 0) rotate(0deg); animation-timing-function: ease-out; }
-    45% { transform: translate(300%, -450%) rotate(180deg); animation-timing-function: ease-in; }
-    100% { transform: translate(800%, -250%) rotate(360deg); }
+    45% { transform: translate(35cqw, -60cqw) rotate(180deg); animation-timing-function: ease-in; }
+    100% { transform: translate(100cqw, -40cqw) rotate(360deg); }
   }
   @keyframes heart-float {
     from { opacity: 1; transform: translateY(0) scale(0.8); }
@@ -123,6 +123,7 @@
 @utility stage-box {
   width: min(100%, calc(70dvh * 4 / 5));
   aspect-ratio: 4 / 5;
+  container-type: inline-size; /* ให้ keyframes ของของเล่นใช้หน่วย cqw อิงความกว้างเวที */
   touch-action: none;
 }
 

@@ -135,7 +135,7 @@ Border (plain custom properties, outside the Tailwind namespaces; in classes use
 | `--animate-pop` | `pop 200ms var(--ease-pop) both` | mood swap; `@keyframes pop { from { transform: scale(0.94) } to { transform: scale(1) } }`, **transform-origin `50% 32%`** (the head anchor) |
 | `--animate-bubble-in` | `bubble-in 250ms var(--ease-soft) both` | new bubble line; `from { opacity:0; transform: translateY(4px) } to { opacity:1; transform:none }` |
 | `--animate-heart-float` | `heart-float 900ms var(--ease-soft) forwards` | floating heart; `from { opacity:1; transform: translateY(0) scale(.8) } to { opacity:0; transform: translateY(-48px) scale(1.1) }` |
-| `--animate-pompom-arc` | `pompom-arc 900ms linear forwards` | pompom thrown off the stage (B7): keyframes `0% translate(0,0)`, `45% translate(300%,-450%) rotate(180deg)`, `100% translate(800%,-250%) rotate(360deg)` (% of the 48 px pompom, ease-out then ease-in); not rendered under reduced motion |
+| `--animate-pompom-arc` | `pompom-arc 900ms linear forwards` | pompom thrown off the stage (B7): keyframes `0% translate(0,0)`, `45% translate(35cqw,-60cqw) rotate(180deg)`, `100% translate(100cqw,-40cqw) rotate(360deg)` (cqw of the stage, which is an inline-size container, so the pompom always leaves the stage; ease-out then ease-in); not rendered under reduced motion |
 
 `--duration-*` are plain custom properties (no Tailwind namespace). **Reduced motion** (`prefers-reduced-motion: reduce`): `--animate-*` become `none`, the mood swap is an instant replace, hearts and the pompom arc are not rendered, hover/press changes are colour/shadow only with no transform, transitions are `0ms`. Nothing loops or floats continuously.
 
