@@ -58,7 +58,7 @@ pstack skills are user-invoke only, so read their `SKILL.md` directly and follow
 If a pstack rule conflicts with `CLAUDE.md`, an ADR, or the spec, the project file wins; mention the conflict.
 
 ## Skills to load
-- `modern-web-guidance:modern-web-guidance`: before writing HTML/CSS/client JS
+- `modern-web-guidance:modern-web-guidance`: **mandatory, run FIRST** before any HTML/CSS/client-JS work (dialogs, popovers, forms, animation, accessibility, images, fonts, CWV...). Prefer the modern platform API it returns over older patterns from memory; say in your report which guidance you applied. Skip only for pure engine/test/tooling work.
 - `agent-skills:frontend-ui-engineering`: component and UI structure
 - `agent-skills:incremental-implementation`: one story at a time
 - `agent-skills:test-driven-development`: for the state machine module

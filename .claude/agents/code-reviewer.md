@@ -21,6 +21,7 @@ You review code for a website that shows off Monet, the owner's real tortoiseshe
    - **Design tokens (ADR-0009)**: no raw hex/px or arbitrary Tailwind values (`bg-[#...]`) unless `DESIGN.md` lacks the token; any visual change updates `DESIGN.md` in the same branch.
    - **Language**: code comments are in Thai and explain why, not what; identifiers are English and use `GLOSSARY.md` terms (`stroke`, `hitZone`, `affection`, `moodImage`, not `pat`, `hotspot`, `love`, `sprite`); every user-facing string comes from spec §5 via the `th`/`en` dictionaries (ADR-0013), with no literal copy in components and both locales updated together.
    - **Accessibility**: each gesture has a button and keyboard path; labels on icon buttons; alt text per spec; `aria-live` speech bubble; `prefers-reduced-motion` honored; 44 px targets.
+   - **Modern web platform** (`modern-web-guidance:modern-web-guidance`; run it for any HTML/CSS/client-JS in the diff): native platform features (`<dialog>`, popover, `:focus-visible`, `prefers-*` queries, CSS over JS where it fits) instead of obsolete patterns; flag hand-rolled code the platform already provides.
    - **Persistence (ADR-0007)**: only the `monet:v1` key; every read and write in try/catch with a working fallback.
    - **Privacy and security (ADR-0003)**: nothing from `references/my-cat/` besides its README; new images in `public/` carry no EXIF/GPS (check with `exiftool` or `ffprobe`); no secrets or tokens; no `dangerouslySetInnerHTML`.
    - **TypeScript**: no `any`, `@ts-ignore`, or non-null `!` without a one-line reason.
