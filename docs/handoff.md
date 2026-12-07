@@ -6,17 +6,19 @@ Last updated: 2026-12-07
 
 ## Where we are
 - Owner said: run the whole pipeline to the end without stopping at owner gates. **Production deploy still needs an explicit owner OK.**
-- Done and on `main` (pushed): B1..B11, B13 (CAT-9..21), all QA-passed. Purr file missing: owner must supply `public/assets/sound/purr.mp3`. footer.line and lightbox.* copy are lead placeholders in spec §5 (owner may change).
+- Done and on `main` (not yet pushed after B12): B1..B13 (CAT-9..22); B1..B11 + B13 QA-passed in Jira, B12 (CAT-22) LCP/CHANGELOG/OG fixes merged to `main` (`86685c5`) and verified locally via `tsc`, 123 tests, `build` and 3 mobile Lighthouse runs (~1.97 s LCP) — Jira CAT-22 still needs QA re-verify comment / transition to Done. Purr file missing: owner must supply `public/assets/sound/purr.mp3`. `footer.line` and `lightbox.*` copy are lead placeholders in spec §5 (owner may change).
 - Board statuses: To Do / In Progress / Done only (no In Review). Transitions: 11 / 21 / 31.
 - Rules: Thai Jira + code comments; commits `Refs: CAT-<n>`, branch `feature/cat-<n>-<slug>`; `modern-web-guidance` mandatory for HTML/CSS/client JS.
 - Sandbox: engineer subagents cannot run git in the main checkout, so the lead does the ff-merge + push after QA passes, then removes the worktree and branch.
 
 ## In flight
-- B12 CAT-22 (polish, a11y, perf) next. Must include: thumbnails srcset/smaller files (gallery loads ~805 KB up front), <title>/meta description per locale, #play accessible name + focus ring (needs play.title copy in spec), robots.txt, og:image absolute, hero alt duplicate (owner confirm), self-host fonts if LCP fails.
+- Checkpoint C (owner review of B12) and Epic Release (`release-engineer` preview deploy, then production deploy on owner OK).
+- Jira `CAT-22` still In Progress (needs final QA re-verify/Done transition from a session with Atlassian MCP).
 
 ## Next actions (in order)
-1. B12 CAT-22, then release preview.
-2. `release-engineer`: preview only. Fix before deploy: meta description, robots.txt, absolute `og:image` URL.
+1. Re-verify B12 (CAT-22) in browser/Jira and mark CAT-22 Done; push `main` to `origin`.
+2. `release-engineer`: preview deploy with `SITE_URL` set so `og:image` and `og:url` are absolute.
+3. Production deploy after explicit owner OK.
 
 ## Carry-over notes
 - `<html lang>` follows locale in B13. Non-idle mood images not preloaded (B4 asked to consider).
