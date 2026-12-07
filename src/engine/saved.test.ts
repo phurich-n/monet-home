@@ -50,6 +50,18 @@ describe("parseSaved", () => {
     expect(parseSaved(JSON.stringify({ affection: -9 }), NOW).affection).toBe(0);
   });
 
+  it("rounds affection to an integer before clamping", () => {
+    const affection = (n: unknown) =>
+      parseSaved(JSON.stringify({ affection: n }), NOW).affection;
+    expect(affection(20.6)).toBe(21);
+    expect(affection(20.4)).toBe(20);
+    expect(affection(99.6)).toBe(100);
+    expect(affection(-0.4)).toBe(0);
+    // NaN/Infinity ถูก JSON.stringify เป็น null จึงทดสอบทั้งทางนั้นและค่าที่ไม่ใช่ตัวเลข
+    expect(affection(Number.NaN)).toBe(FIRST_VISIT.affection);
+    expect(affection("20.6")).toBe(FIRST_VISIT.affection);
+  });
+
   it("drops non-numbers and future timestamps", () => {
     const raw = JSON.stringify({
       treatTimestamps: [NOW - 1, NOW + 1, "a", null, Number.NaN],

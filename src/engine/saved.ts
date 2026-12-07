@@ -36,8 +36,9 @@ export function parseSaved(raw: string | null, now: number): SavedData {
 
   const { affection, treatTimestamps, muted, peakSeen, lastVisit, lang } = data;
   return {
+    // ปัดเป็นจำนวนเต็มก่อน clamp เพราะมิเตอร์และ aria-valuenow แสดงเฉพาะจำนวนเต็ม
     affection: isFiniteNumber(affection)
-      ? Math.min(CONSTANTS.maxAffection, Math.max(0, affection))
+      ? Math.min(CONSTANTS.maxAffection, Math.max(0, Math.round(affection)))
       : FIRST_VISIT.affection,
     // timestamp จากอนาคตทิ้งไป ไม่งั้นนาฬิกาเพี้ยนจะล็อก treat นานเกิน 10 นาที
     treatTimestamps: Array.isArray(treatTimestamps)
