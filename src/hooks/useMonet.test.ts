@@ -125,6 +125,16 @@ describe("useMonet storage", () => {
     act(() => h.get().dispatch({ type: "setMuted", muted: false }));
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "null");
     expect(saved).toMatchObject({ lang: "th", muted: false, affection: 21 });
+  });
+
+  it("keeps <html lang> in step with the locale: saved en, then setLang both ways", () => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...FIRST_VISIT, lang: "en" }));
+    const h = mountHook();
+    expect(document.documentElement.lang).toBe("en");
+    act(() => h.get().dispatch({ type: "setLang", lang: "th" }));
+    expect(document.documentElement.lang).toBe("th");
+    act(() => h.get().dispatch({ type: "setLang", lang: "en" }));
+    expect(document.documentElement.lang).toBe("en");
     h.unmount();
   });
 
