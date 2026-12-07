@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useReducer } from "react";
+import { useCallback, useEffect, useLayoutEffect, useReducer } from "react";
 import { CONSTANTS } from "../engine/constants";
 import {
   createState,
@@ -98,6 +98,11 @@ export function useMonet(): UseMonet {
 
   const { monet } = state;
   useEffect(() => writeSaved(toSaved(monet)), [monet]);
+
+  // <html lang> ต้องตามภาษาเสมอ (WCAG 3.1.1); layout effect รันก่อน paint แรก จึงไม่มีช่วงที่ lang ผิดให้เห็น
+  useLayoutEffect(() => {
+    document.documentElement.lang = monet.lang;
+  }, [monet.lang]);
 
   return {
     mood: monet.mood,

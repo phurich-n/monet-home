@@ -3,6 +3,7 @@ import type { HitZone } from "../engine/types";
 import { useMonet } from "../hooks/useMonet";
 import { usePurr } from "../hooks/usePurr";
 import { AffectionMeter } from "./AffectionMeter";
+import { LanguageToggle } from "./LanguageToggle";
 import { PeakBurst } from "./PeakBurst";
 import { zoneCenter } from "./petting";
 import { SoundToggle } from "./SoundToggle";
@@ -48,7 +49,12 @@ export function PlayScene() {
   };
 
   return (
-    <section id="play" className="mx-auto flex w-full max-w-lg flex-col gap-stack px-gutter py-section">
+    <>
+      {/* ชั่วคราวจนกว่า hero (B10) จะมา: ปุ่มอยู่มุมขวาบนของหน้า ไม่ sticky (spec §2) */}
+      <div className="mx-auto flex w-full max-w-lg justify-end px-gutter pt-stack">
+        <LanguageToggle lang={lang} onToggle={(next) => dispatch({ type: "setLang", lang: next })} />
+      </div>
+      <section id="play" className="mx-auto flex w-full max-w-lg flex-col gap-stack px-gutter py-section">
       <AffectionMeter affection={affection} peakSeen={peakSeen} lang={lang} />
       <Stage
         mood={mood}
@@ -78,6 +84,7 @@ export function PlayScene() {
         <WandButton lang={lang} stageRef={stageRef} onWiggle={() => dispatch({ type: "toy", toy: "wand" })} />
         <SoundToggle lang={lang} muted={muted} onToggle={() => dispatch({ type: "setMuted", muted: !muted })} />
       </div>
-    </section>
+      </section>
+    </>
   );
 }

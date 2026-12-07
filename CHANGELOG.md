@@ -6,6 +6,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions: [Sem
 ## [Unreleased]
 
 ### Added
+- Language toggle: a pill at the top right switches the whole page between Thai and English in place (copy, alt text, buttons, meter label, speech lines); the choice is remembered, and `<html lang>` now follows it.
 - Sound toggle: a round button (muted by default, remembered across visits) turns Monet's purr on for successful pets; the purr file `public/assets/sound/purr.mp3` is not in the repo yet, so nothing plays until it is added.
 - Peak moment: the first time affection reaches 100 sparkles burst from Monet, the meter turns lemon with a sparkle, and she falls asleep with her trust line (no burst with reduced motion). She now also says a random "idle" line each time she settles back to idle from another mood.
 - Toys: "Toss pompom" arcs a pompom off the stage and Monet brings it back (affection +2); "Wiggle wand" (tap, Enter, Space, or drag it across the stage and change direction 3 times) makes her swat at it (affection +2); each toy has a 1.5 s cooldown and the arc is not shown with reduced motion.
