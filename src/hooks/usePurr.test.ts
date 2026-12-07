@@ -36,6 +36,6 @@ describe("usePurr", () => {
     expect(pause).toHaveBeenCalledTimes(1);
     show(line(5, "happy.belly"), false);
     act(() => root.unmount());
-    act(() => root.unmount());
+    expect(pause).toHaveBeenCalledTimes(2); // unmount หยุดด้วย
   });
 });
