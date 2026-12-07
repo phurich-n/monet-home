@@ -1,19 +1,84 @@
-import { useState } from "react";
-import type { Locale, Mood } from "../engine/types";
+import { useEffect, useRef, useState } from "react";
+import type { HitZone, Locale, Mood } from "../engine/types";
 import { t } from "../i18n";
 import { MOOD_IMAGES } from "./moodImage";
+import { createStrokeTracker, zoneAt } from "./petting";
+
+export interface Heart {
+  readonly id: number;
+  /** ตำแหน่งเป็น % ของเวที */
+  readonly x: number;
+  readonly y: number;
+}
 
 interface StageProps {
   readonly mood: Mood;
   readonly lang: Locale;
+  readonly hearts: readonly Heart[];
+  readonly onStroke: (zone: HitZone, at: { x: number; y: number }) => void;
+  readonly onActivity: () => void;
+  readonly onHeartDone: (id: number) => void;
 }
 
-export function Stage({ mood, lang }: StageProps) {
+export function Stage({ mood, lang, hearts, onStroke, onActivity, onHeartDone }: StageProps) {
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  const [overZone, setOverZone] = useState(false);
+  const boxRef = useRef<HTMLDivElement>(null);
+  const tracker = useRef(createStrokeTracker());
   const { src, width, height, card } = MOOD_IMAGES[mood];
 
+  // โหลดภาพ mood อื่นล่วงหน้า (ภาพละไม่กี่สิบ KB) ไม่งั้นลูบแล้ว mood เปลี่ยนจะเห็นภาพหายแวบหนึ่ง
+  useEffect(() => {
+    for (const m of Object.values(MOOD_IMAGES)) new Image().src = m.src;
+  }, []);
+
+  const pettable = mood === "idle" || mood === "happy";
+  // sleeping: ลูบตรงไหนก็ปลุก (spec §3.1) จึงใช้เมาส์อุ้งเท้าทั้งเวที; mood อื่นคือ "ไม่ใช่ตอนนี้"
+  const cursor =
+    mood === "sleeping" || (pettable && overZone) ? "cursor-paw" : pettable ? "" : "cursor-not-allowed";
+
+  // พิกัดเป็น % ของเวทีเสมอ ไม่ผูกกับพิกเซลของรูป (hit zone อิง head anchor)
+  const toPct = (e: React.PointerEvent) => {
+    const r = boxRef.current?.getBoundingClientRect();
+    if (!r || r.width === 0) return null;
+    return { x: ((e.clientX - r.left) / r.width) * 100, y: ((e.clientY - r.top) / r.height) * 100 };
+  };
+
+  const onPointerDown = (e: React.PointerEvent) => {
+    // เมาส์รับเฉพาะปุ่มหลัก; touch/pen button เป็น 0 อยู่แล้ว
+    if (e.button !== 0) return;
+    const p = toPct(e);
+    if (!p) return;
+    onActivity();
+    if (mood === "sleeping") {
+      onStroke("head", p);
+      return;
+    }
+    e.currentTarget.setPointerCapture(e.pointerId);
+    tracker.current.start(pettable ? zoneAt(p.x, p.y) : null, e.clientX, e.clientY);
+  };
+
+  const onPointerMove = (e: React.PointerEvent) => {
+    const p = toPct(e);
+    if (!p) return;
+    const zone = pettable ? zoneAt(p.x, p.y) : null;
+    setOverZone(zone !== null);
+    if (!e.currentTarget.hasPointerCapture(e.pointerId) || !zone) {
+      // ยังไม่ได้กด หรืออยู่นอกโซน: ให้ tracker รีเซ็ตระยะ
+      tracker.current.move(null, e.clientX, e.clientY);
+      return;
+    }
+    const strokes = tracker.current.move(zone, e.clientX, e.clientY);
+    for (let i = 0; i < strokes; i++) onStroke(zone, p);
+  };
+
+  const stopDrag = () => tracker.current.end();
+
   return (
-    <div className="stage-box relative mx-auto overflow-hidden rounded-stage border-2 border-border bg-stage shadow-sticker-lg">
+    <div
+      ref={boxRef}
+      className="stage-box relative mx-auto overflow-hidden rounded-stage border-2 border-border bg-stage shadow-sticker-lg"
+    >
       {failedSrc === src ? (
         <p className="absolute inset-0 flex items-center justify-center p-card text-center text-body">
           {t(lang, "img.error")}
@@ -36,6 +101,34 @@ export function Stage({ mood, lang }: StageProps) {
           }
         />
       )}
+      {/* หัวใจลอยจากจุดลูบ: wrapper จัดกึ่งกลาง ส่วน img เล่น animation (กัน transform ชนกัน) */}
+      {hearts.map((h) => (
+        <span
+          key={h.id}
+          aria-hidden="true"
+          className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2"
+          style={{ left: `${h.x}%`, top: `${h.y}%` }}
+        >
+          <img
+            src="/assets/props/heart.svg"
+            alt=""
+            width={24}
+            height={24}
+            className="size-6 animate-heart-float"
+            onAnimationEnd={() => onHeartDone(h.id)}
+          />
+        </span>
+      ))}
+      {/* ชั้นรับ pointer ไม่โฟกัสได้: เส้นทางคีย์บอร์ดคือ zone chip (spec §6) */}
+      <div
+        className={`absolute inset-0 select-none ${cursor}`}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={stopDrag}
+        onPointerCancel={stopDrag}
+        onLostPointerCapture={stopDrag}
+        onPointerLeave={() => setOverZone(false)}
+      />
     </div>
   );
 }

@@ -124,6 +124,11 @@
   transform-origin: 50% 32%;
 }
 
+/* เคอร์เซอร์อุ้งเท้าบน hit zone (DESIGN.md §3.4); fallback pointer ถ้าโหลดรูปไม่ได้ */
+@utility cursor-paw {
+  cursor: url("/assets/props/paw-cursor.svg") 16 16, pointer;
+}
+
 /* ตัวแปรธรรมดานอก namespace ของ Tailwind (DESIGN.md §2.4, 2.5, 2.6) */
 :root {
   --border-width-ink: 2px;

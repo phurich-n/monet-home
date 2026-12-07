@@ -1,16 +1,40 @@
+import { useRef, useState } from "react";
+import type { HitZone } from "../engine/types";
 import { useMonet } from "../hooks/useMonet";
 import { AffectionMeter } from "./AffectionMeter";
+import { zoneCenter } from "./petting";
 import { SpeechBubble } from "./SpeechBubble";
-import { Stage } from "./Stage";
+import { type Heart, Stage } from "./Stage";
+import { ZoneChips } from "./ZoneChips";
+
+const MAX_HEARTS = 8;
 
 export function PlayScene() {
-  const { mood, affection, peakSeen, line, lang } = useMonet();
+  const { mood, affection, peakSeen, line, lang, dispatch } = useMonet();
+  const [hearts, setHearts] = useState<readonly Heart[]>([]);
+  const nextHeart = useRef(0);
+
+  const pet = (zone: HitZone, at: { x: number; y: number }) => {
+    dispatch({ type: "stroke", zone });
+    // หัวใจเฉพาะตอนลูบได้จริง และไม่มีเมื่อ reduced motion (animationend ไม่ยิงด้วย จึงไม่ render เลย)
+    if (mood !== "idle" && mood !== "happy") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    setHearts((prev) => [...prev, { id: nextHeart.current++, ...at }].slice(-MAX_HEARTS));
+  };
 
   return (
     <section id="play" className="mx-auto flex w-full max-w-lg flex-col gap-stack px-gutter py-section">
       <AffectionMeter affection={affection} peakSeen={peakSeen} lang={lang} />
-      <Stage mood={mood} lang={lang} />
+      <Stage
+        mood={mood}
+        lang={lang}
+        hearts={hearts}
+        onStroke={pet}
+        onActivity={() => dispatch({ type: "activity" })}
+        onHeartDone={(id) => setHearts((prev) => prev.filter((h) => h.id !== id))}
+      />
       <SpeechBubble line={line} lang={lang} />
+      <ZoneChips lang={lang} onStroke={(zone) => pet(zone, zoneCenter(zone))} />
     </section>
   );
 }
