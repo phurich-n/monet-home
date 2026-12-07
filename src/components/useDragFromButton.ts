@@ -57,6 +57,8 @@ export function useDragFromButton({ stageRef, onDragMove, onDragEnd }: DragOptio
     },
     onPointerUp: (e: React.PointerEvent) => finish(e, true),
     onPointerCancel: (e: React.PointerEvent) => finish(e, false),
+    // capture หลุดโดยไม่มี up/cancel (เช่นปุ่มถูกถอด) ต้องเคลียร์ ghost และสถานะลากด้วย; ซ้ำกับ up/cancel ได้ เพราะ finish เห็น drag เป็น null แล้ว
+    onLostPointerCapture: (e: React.PointerEvent) => finish(e, false),
   };
 
   return { ghost, handlers, isClickAfterDrag: () => performance.now() < swallowClickUntil.current };
