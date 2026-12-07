@@ -137,6 +137,7 @@ Not used as moods in v1: grooming (folded into `happy`), and the clip `igexport-
 | gallery.title | อัลบั้มโมเน่ | Monet's photos |
 | about.title | รู้จักโมเน่ | Meet Monet |
 | about.body | เคยเป็นแมวจร ตอนนี้ซน ขี้อ้อน และชอบนอนหงาย ชอบขนมแมวเลียที่สุด ชอบให้ลูบหัวกับเกาคาง แต่พุงห้ามนานนะ | Once a stray, now mischievous, clingy, and always sleeping belly-up. Her favorite: lickable treats. Head pats and chin scratches are welcome. The belly? Briefly. |
+| footer.line | ทำด้วยความรักให้โมเน่ | Made with love for Monet |
 | img.error | โหลดรูปไม่ขึ้น ลองรีเฟรชอีกที | Photo didn't load. Try refreshing. |
 
 The `btn.lang` row is read by column = current locale: on the Thai page the toggle says "English" (name "Switch to English"); on the English page it says "ไทย" (name "เปลี่ยนเป็นภาษาไทย"). The label and name are in the target language so a visitor who can't read the current page can still find the way out; each name contains its visible label (WCAG 2.5.3).
