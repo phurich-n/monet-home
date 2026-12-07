@@ -155,7 +155,7 @@ Shared: radius `--radius-pill`, border `--border-width-ink` `--color-border`, te
 | active | `--color-surface-pressed` | `--shadow-sticker-pressed` | `translate(2px,2px)` | |
 | disabled | `--color-surface-pressed` | none | none | text `--color-text-muted`, border `--color-text-muted`, `cursor: not-allowed`, label still readable ("ขนมหมด อีก {m} นาที") |
 
-Treat button shows a small `treat-tube.svg` (24 px) before the label. Reduced motion: no transform in hover/active.
+Treat button shows a small `treat-tube.svg` (24 px) before the label. Reduced motion: no transform in hover/active. The treat button is also the drag source: while dragging, a 64 px `treat-tube.svg` (tilted 12 deg) follows the pointer, and while it is over the stage the stage gets a dashed `--color-accent` border plus a 4 px `--color-accent` outline (not colour alone: the dashed edge). Disabled uses `aria-disabled` (stays focusable so the bubble can say she is full); cursor is `grab` when enabled.
 
 ### 3.2 Speech bubble
 

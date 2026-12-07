@@ -18,12 +18,14 @@ interface StageProps {
   readonly onStroke: (zone: HitZone, at: { x: number; y: number }) => void;
   readonly onActivity: () => void;
   readonly onHeartDone: (id: number) => void;
+  readonly boxRef: React.RefObject<HTMLDivElement | null>;
+  /** กำลังลากขนมอยู่เหนือเวที: ขึ้นกรอบเส้นประบอกว่าปล่อยตรงนี้ได้ (ไม่พึ่งสีอย่างเดียว) */
+  readonly dropHint: boolean;
 }
 
-export function Stage({ mood, lang, hearts, onStroke, onActivity, onHeartDone }: StageProps) {
+export function Stage({ mood, lang, hearts, onStroke, onActivity, onHeartDone, boxRef, dropHint }: StageProps) {
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
   const [overZone, setOverZone] = useState(false);
-  const boxRef = useRef<HTMLDivElement>(null);
   const tracker = useRef(createStrokeTracker());
   const { src, width, height, card } = MOOD_IMAGES[mood];
 
@@ -91,7 +93,7 @@ export function Stage({ mood, lang, hearts, onStroke, onActivity, onHeartDone }:
   return (
     <div
       ref={boxRef}
-      className="stage-box relative mx-auto overflow-hidden rounded-stage border-2 border-border bg-stage shadow-sticker-lg"
+      className={`stage-box relative mx-auto overflow-hidden rounded-stage border-2 bg-stage shadow-sticker-lg ${dropHint ? "border-dashed border-accent outline-4 outline-accent" : "border-border"}`}
     >
       {failedSrc === src ? (
         <p className="absolute inset-0 flex items-center justify-center p-card text-center text-body">

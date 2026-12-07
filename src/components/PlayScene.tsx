@@ -5,14 +5,17 @@ import { AffectionMeter } from "./AffectionMeter";
 import { zoneCenter } from "./petting";
 import { SpeechBubble } from "./SpeechBubble";
 import { type Heart, Stage } from "./Stage";
+import { TreatButton } from "./TreatButton";
 import { ZoneChips } from "./ZoneChips";
 
 const MAX_HEARTS = 8;
 
 export function PlayScene() {
-  const { mood, affection, peakSeen, line, lang, dispatch } = useMonet();
+  const { mood, affection, peakSeen, line, lang, treatsLeft, minutesUntilTreat, dispatch } = useMonet();
   const [hearts, setHearts] = useState<readonly Heart[]>([]);
   const nextHeart = useRef(0);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const [treatOver, setTreatOver] = useState(false);
 
   // stroke ที่เกินความทนพุง (bellyTolerance) ยังสร้างหัวใจตอน mood เป็น happy/idle; พอเป็น annoyed ต้องเก็บทิ้ง
   useEffect(() => {
@@ -34,12 +37,24 @@ export function PlayScene() {
         mood={mood}
         lang={lang}
         hearts={hearts}
+        boxRef={stageRef}
+        dropHint={treatOver}
         onStroke={pet}
         onActivity={() => dispatch({ type: "activity" })}
         onHeartDone={(id) => setHearts((prev) => prev.filter((h) => h.id !== id))}
       />
       <SpeechBubble line={line} lang={lang} />
       <ZoneChips lang={lang} onStroke={(zone) => pet(zone, zoneCenter(zone))} />
+      <div className="flex justify-center">
+        <TreatButton
+          lang={lang}
+          treatsLeft={treatsLeft}
+          minutesUntilTreat={minutesUntilTreat}
+          stageRef={stageRef}
+          onFeed={() => dispatch({ type: "treat" })}
+          onOverStage={setTreatOver}
+        />
+      </div>
     </section>
   );
 }

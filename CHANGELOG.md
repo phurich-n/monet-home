@@ -6,6 +6,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions: [Sem
 ## [Unreleased]
 
 ### Added
+- Treats: tap/click the treat button (or Enter/Space), or drag it onto the stage, to feed Monet (affection +3); the button shows how many are left, and when the 3-per-10-minutes limit is used up it reads "No treats. Back in N min" and she says she is full.
 - Belly trap: drag across her belly or use the "Rub belly" chip a few times and Monet plays along, then gets annoyed for 4 s (affection -5); petting while she is annoyed only gets "still mad at you".
 - Petting: drag across Monet's head or chin (40 px = 1 stroke) or use the three zone chips (tap, Enter, Space) to make her happy; hearts float from the stroke point (not with reduced motion); a paw cursor shows over the zones; other mood images preload when the browser is idle.
 - Play scene: Monet sits on the stage with an affection meter and a speech bubble (Thai by default).
