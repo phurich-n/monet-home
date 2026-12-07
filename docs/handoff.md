@@ -6,17 +6,17 @@ Last updated: 2026-12-07
 
 ## Where we are
 - Owner said: run the whole pipeline to the end without stopping at owner gates. **Production deploy still needs an explicit owner OK.**
-- Done and on `main` (pushed): B1..B5 (CAT-9..14), all QA-passed. Checkpoint A (owner playtest of the belly trap): owner can run `bun run dev`; numbers tunable in engine constants. Not blocking the pipeline.
+- Done and on `main` (pushed): B1..B8 (CAT-9..17), all QA-passed. Checkpoint A (owner playtest): owner can run `bun run dev`; not blocking.
 - Board statuses: To Do / In Progress / Done only (no In Review). Transitions: 11 / 21 / 31.
 - Rules: Thai Jira + code comments; commits `Refs: CAT-<n>`, branch `feature/cat-<n>-<slug>`; `modern-web-guidance` mandatory for HTML/CSS/client JS.
 - Sandbox: engineer subagents cannot run git in the main checkout, so the lead does the ff-merge + push after QA passes, then removes the worktree and branch.
 
 ## In flight
-- B6 CAT-15 (treat) building next (lead launches frontend-engineer).
+- B9 CAT-18 (persistence, welcome back, sound) next.
 
 ## Next actions (in order)
-1. B6 CAT-15, then B7 CAT-16, B8 CAT-17, B9 CAT-18, B13 CAT-19, B10 CAT-20, B11 CAT-21, B12 CAT-22.
-3. `release-engineer`: preview only. Fix before deploy: meta description, robots.txt, absolute `og:image` URL.
+1. B9 CAT-18, B13 CAT-19, B10 CAT-20, B11 CAT-21, B12 CAT-22, then release preview.
+2. `release-engineer`: preview only. Fix before deploy: meta description, robots.txt, absolute `og:image` URL.
 
 ## Carry-over notes
 - `<html lang>` follows locale in B13. Non-idle mood images not preloaded (B4 asked to consider).

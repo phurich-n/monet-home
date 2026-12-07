@@ -88,7 +88,7 @@ Not used as moods in v1: grooming (folded into `happy`), and the clip `igexport-
 
 **Transitions** take priority: `annoyed` > `eating` > `play-*` > `happy` > `curious` > `idle`. The one exception is a treat, which always ends `annoyed` (→ `eating`). Only one timer runs at a time. A new mood cancels the previous timer. The idle timer (45 s → `yawn`) pauses while the tab is hidden.
 
-**Idle line trigger** (decided by the lead after the B2 review): the `idle (rotate)` line is shown each time she returns to `idle` from another mood, never on first load.
+**Idle line trigger** (decided by the lead after the B2 review): the `idle (rotate)` line is shown each time she returns to `idle` from another mood, never on first load, and not when she returns from `curious` (that would overwrite the `woken` and `welcome.back` lines).
 
 **Affection meter** (0–100, shown as a heart bar labeled "ความรัก"):
 - Starts at 20 on the first visit. Saved values are restored on later visits.
