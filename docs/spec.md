@@ -135,6 +135,8 @@ Not used as moods in v1: grooming (folded into `happy`), and the clip `igexport-
 | zone.head / chin / belly | ลูบหัว / เกาคาง / ลูบพุง | Pet head / Scratch chin / Rub belly |
 | meter.label | ความรัก {v}/100 | Affection {v}/100 |
 | play.title | เล่นกับโมเน่ | Play with Monet |
+| meta.title | โมเน่ | แมวสามสีอดีตแมวจร | Monet | A tortie ex-stray |
+| meta.description | แมวสามสีอดีตแมวจร ตอนนี้เป็นเจ้าของบ้านแล้ว มาเล่นกับโมเน่ | A tortie ex-stray who now runs the house. Play with Monet |
 | gallery.title | อัลบั้มโมเน่ | Monet's photos |
 | lightbox.close | ปิด | Close |
 | lightbox.prev | รูปก่อนหน้า | Previous photo |
