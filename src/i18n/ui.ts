@@ -24,6 +24,7 @@ export type UiKey =
   | "gallery.title"
   | "about.title"
   | "about.body"
+  | "footer.line"
   | "img.error"
   | MoodAltKey;
 
@@ -51,6 +52,7 @@ export const uiTh: UiDictionary = {
   "about.title": "รู้จักโมเน่",
   "about.body":
     "เคยเป็นแมวจร ตอนนี้ซน ขี้อ้อน และชอบนอนหงาย ชอบขนมแมวเลียที่สุด ชอบให้ลูบหัวกับเกาคาง แต่พุงห้ามนานนะ",
+  "footer.line": "ทำด้วยความรักให้โมเน่",
   "img.error": "โหลดรูปไม่ขึ้น ลองรีเฟรชอีกที",
   "mood.alt.idle": "โมเน่ แมวสามสีกระดองเต่า นั่งตัวตรง มองมาที่เรา",
   "mood.alt.happy": "โมเน่หลับตา เลียอุ้งเท้าอย่างสบายใจ",
@@ -84,6 +86,7 @@ export const uiEn: UiDictionary = {
   "about.title": "Meet Monet",
   "about.body":
     "Once a stray, now mischievous, clingy, and always sleeping belly-up. Her favorite: lickable treats. Head pats and chin scratches are welcome. The belly? Briefly.",
+  "footer.line": "Made with love for Monet",
   "img.error": "Photo didn't load. Try refreshing.",
   "mood.alt.idle": "Monet, a tortoiseshell cat, sitting up and looking at you",
   "mood.alt.happy": "Monet with her eyes closed, happily licking her paw",

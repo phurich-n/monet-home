@@ -6,6 +6,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions: [Sem
 ## [Unreleased]
 
 ### Added
+- Hero, About and footer: the page now opens with Monet's name (with a yellow highlighter stripe and モネ), a one-line intro, her photo on a pink panel and a "Play with Monet" button that scrolls down to the play scene (instantly with reduced motion); the language toggle moved into the hero and stays the first Tab stop; a "Meet Monet" card and a one-line footer with a paw close the page.
 - Language toggle: a pill at the top right switches the whole page between Thai and English in place (copy, alt text, buttons, meter label, speech lines); the choice is remembered, and `<html lang>` now follows it.
 - Sound toggle: a round button (muted by default, remembered across visits) turns Monet's purr on for successful pets; the purr file `public/assets/sound/purr.mp3` is not in the repo yet, so nothing plays until it is added.
 - Peak moment: the first time affection reaches 100 sparkles burst from Monet, the meter turns lemon with a sparkle, and she falls asleep with her trust line (no burst with reduced motion). She now also says a random "idle" line each time she settles back to idle from another mood.

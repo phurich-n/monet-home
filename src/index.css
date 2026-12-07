@@ -139,6 +139,11 @@
   transform-origin: 50% 32%;
 }
 
+/* แถบไฮไลต์เหลืองหลังคำสำคัญสูง 0.35em (DESIGN.md §3.9) */
+@utility highlight-stripe {
+  background: linear-gradient(var(--color-highlight), var(--color-highlight)) no-repeat 0 85% / 100% 0.35em;
+}
+
 /* เคอร์เซอร์อุ้งเท้าบน hit zone (DESIGN.md §3.4); fallback pointer ถ้าโหลดรูปไม่ได้ */
 @utility cursor-paw {
   cursor: url("/assets/props/paw-cursor.svg") 16 16, pointer;

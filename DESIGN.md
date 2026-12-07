@@ -227,6 +227,8 @@ Not used: continuous floating or breathing doodles (spec §8).
 
 Cream paper, name in `--text-hero` display, a highlighter stripe behind "Monet", `モネ` in `--font-deco` colour `--color-caramel-deep`. The hero image is `public/moods/idle.webp` on a sakura panel with `--radius-stage`, ink outline and `--shadow-sticker-lg` (same cutout as the stage, so it needs no extra file). Language toggle top-right; CTA is a primary pill.
 
+Built (B10): one centred column `max-w-lg`; order toggle, `h1` (name + `モネ` `aria-hidden`), intro in `--text-bubble`, CTA, then the panel (`idle.webp` 1200 x 1500, `fetchpriority="high"`, not lazy) with one `sparkle.svg` 48 px at its top-right. The stripe is the `highlight-stripe` utility (`--color-highlight`, 0.35em tall, at the baseline). About is a card (`--radius-card`, ink border, `--shadow-sticker`, `--spacing-card`) with the title as an `h2` in `--text-h1`; footer is `paw.svg` 24 px (`aria-hidden`) + one `--text-small` line in `--color-text-muted`; sections are separated by `--spacing-section`.
+
 ## 4. Monet assets
 
 Every cutout was made with Canva `remove-background`, checked at 100 % zoom on pink (clean fur edges, no halos; thin whiskers are lost, accepted). Each cutout mood file is a **transparent 1200 x 1500 WebP (4:5, the stage at 2x)** with Monet already scaled, rotated and positioned, so Frontend only overlays it (`inset-0`) and her head sits on the anchor **(600, 480) px = (50 %, 32 %)**. Nothing else to compute.
@@ -327,3 +329,4 @@ Size note: `monet-sofa-yawn.webp` (353 KB) is 3 KB over the 350 KB goal; its sof
 | 2026-12-07 | B7 (Frontend): added `--animate-pompom-arc` (pompom throw arc, 48 px `pompom.svg` + `motion-lines.svg` from the stage bottom-left); `wand.svg` drawn on the stage in `play-wand` (bottom-right, 40% stage width, no rotation); pompom and wand buttons use the secondary pill |
 | 2026-12-07 | B8 (Frontend): peak moment sparkle burst (`--animate-sparkle-burst`), meter sparkle pops in; no reduced-motion burst |
 | 2026-12-07 | B13 (Frontend): language toggle built as 3.6 (secondary pill, `min-h-tap`, `--text-small`/600, `px-chip-x`); placed top-right of the page above the play scene until the hero (B10) exists, then it moves into the hero; no new token |
+| 2026-12-07 | B10 (Frontend): hero, About card and footer built as 3.9; added the `highlight-stripe` CSS utility (no new token); the language toggle moved into the hero |
