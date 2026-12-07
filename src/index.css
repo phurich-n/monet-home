@@ -108,6 +108,22 @@
   --color-overlay: var(--color-scrim);
 }
 
+/*
+ * เวที 4:5 สูงไม่เกิน 70vh (spec §3): aspect-ratio อย่างเดียวจะไม่ย่อความกว้างตาม max-height
+ * จึงจำกัดความกว้างเป็น 70dvh × 4/5 แทน; ใช้ dvh เพราะแถบ URL บนมือถือทำให้ vh สูงเกินจริง
+ * touch-action: none ตามกับดักการลาก (spec §3.1)
+ */
+@utility stage-box {
+  width: min(100%, calc(70dvh * 4 / 5));
+  aspect-ratio: 4 / 5;
+  touch-action: none;
+}
+
+/* จุดหมุนของ pop = head anchor 50% / 32% (DESIGN.md §2.6, §3.4) */
+@utility origin-head {
+  transform-origin: 50% 32%;
+}
+
 /* ตัวแปรธรรมดานอก namespace ของ Tailwind (DESIGN.md §2.4, 2.5, 2.6) */
 :root {
   --border-width-ink: 2px;

@@ -114,10 +114,11 @@ describe("useMonet storage", () => {
   it("loads saved progress and persists changes, including lang", () => {
     localStorage.setItem(
       STORAGE_KEY,
-      JSON.stringify({ ...FIRST_VISIT, affection: 20.6, lang: "en", lastVisit: START - 1_000 }),
+      JSON.stringify({ ...FIRST_VISIT, affection: 20.6, lang: "en", peakSeen: true, lastVisit: START - 1_000 }),
     );
     const h = mountHook();
     expect(h.get().affection).toBe(21);
+    expect(h.get().peakSeen).toBe(true);
     expect(h.get().lang).toBe("en");
 
     act(() => h.get().dispatch({ type: "setLang", lang: "th" }));

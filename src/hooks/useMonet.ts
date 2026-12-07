@@ -66,6 +66,8 @@ function init(): HookState {
 export interface UseMonet {
   readonly mood: Mood;
   readonly affection: number;
+  /** มิเตอร์เต็มแบบ "ช่วงสูงสุดแล้ว" (สีเลมอน) ต้องรู้ว่า peak เกิดแล้ว ไม่ใช่แค่ affection = 100 */
+  readonly peakSeen: boolean;
   readonly line: Line | null;
   readonly treatsLeft: number;
   readonly minutesUntilTreat: number;
@@ -100,6 +102,7 @@ export function useMonet(): UseMonet {
   return {
     mood: monet.mood,
     affection: monet.affection,
+    peakSeen: monet.peakSeen,
     line: monet.line,
     treatsLeft: state.treatsLeft,
     minutesUntilTreat: state.minutesUntilTreat,

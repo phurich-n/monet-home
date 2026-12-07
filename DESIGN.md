@@ -318,3 +318,4 @@ Size note: `monet-sofa-yawn.webp` (353 KB) is 3 KB over the 350 KB goal; its sof
 | 2026-12-06 | V5: 11 gallery WebPs; TV photo and sofa-lick photo edited (room replaced by a background-only soft fill), none held back |
 | 2026-12-06 | V6: cartoon Monet SVGs, favicon set and a 1200x630 OG image; gate waived, no owner sign-off yet |
 | 2026-12-06 | Decision: squash-on-stroke not adopted for v1 |
+| 2026-12-07 | B3 (Frontend): stage size is `width: min(100%, 70dvh * 4 / 5)` + `aspect-ratio: 4 / 5` (a plain `max-height` would not shrink the width); no token or visual change |
