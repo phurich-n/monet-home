@@ -43,7 +43,7 @@ export function Hero({ lang, onToggleLang }: HeroProps) {
         {/* ภาพ LCP: ไม่ lazy, fetchpriority high, width/height กัน CLS (ไฟล์เดียวกับเวที จึงไม่ต้องมีไฟล์เพิ่ม) */}
         <img
           src="/moods/idle.webp"
-          alt={t(lang, "mood.alt.idle")}
+          alt=""
           width={1200}
           height={1500}
           fetchPriority="high"

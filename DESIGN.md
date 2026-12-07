@@ -227,7 +227,7 @@ Not used: continuous floating or breathing doodles (spec §8).
 
 Cream paper, name in `--text-hero` display, a highlighter stripe behind "Monet", `モネ` in `--font-deco` colour `--color-caramel-deep`. The hero image is `public/moods/idle.webp` on a sakura panel with `--radius-stage`, ink outline and `--shadow-sticker-lg` (same cutout as the stage, so it needs no extra file). Language toggle top-right; CTA is a primary pill.
 
-Built (B10): one centred column `max-w-lg`; order toggle, `h1` (name + `モネ` `aria-hidden`), intro in `--text-bubble`, CTA, then the panel (`idle.webp` 1200 x 1500, `fetchpriority="high"`, not lazy) with one `sparkle.svg` 48 px at its top-right. The stripe is the `highlight-stripe` utility (`--color-highlight`, 0.35em tall, at the baseline). About is a card (`--radius-card`, ink border, `--shadow-sticker`, `--spacing-card`) with the title as an `h2` in `--text-h1`; footer is `paw.svg` 24 px (`aria-hidden`) + one `--text-small` line in `--color-text-muted`; sections are separated by `--spacing-section`.
+Built (B10): one centred column `max-w-lg`; order toggle, `h1` (name + `モネ` `aria-hidden`), intro in `--text-bubble`, CTA, then the panel (`idle.webp` 1200 x 1500, `fetchpriority="high"`, not lazy, `alt=""` because it is decorative and the stage image carries the alt; also preloaded in `index.html`) with one `sparkle.svg` 48 px at its top-right. The stripe is the `highlight-stripe` utility (`--color-highlight`, 0.35em tall, at the baseline). About is a card (`--radius-card`, ink border, `--shadow-sticker`, `--spacing-card`) with the title as an `h2` in `--text-h1`; footer is `paw.svg` 24 px (`aria-hidden`) + one `--text-small` line in `--color-text-muted`; sections are separated by `--spacing-section`.
 
 ## 4. Monet assets
 
