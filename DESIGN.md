@@ -76,7 +76,7 @@ Rules: body text is always `--color-ink` on paper or a pastel; never white on pa
 | `--font-body` | `"IBM Plex Sans Thai", ui-sans-serif, sans-serif` | weights 400, 500, 600. Line height 1.7 for paragraphs, 1.5 for UI |
 | `--font-deco` | `"Zen Maru Gothic", sans-serif` | weight 700, katakana accents only (モネ, にゃん), `aria-hidden` |
 
-All three from Google Fonts (OFL), `font-display: swap`. The stylesheet is loaded without blocking render (`rel=preload` then switched to `stylesheet` on load, with a `<noscript>` fallback) after `preconnect` to both Google hosts. The woff2 files themselves are not preloaded because their Google URLs are hashed and change; self-host only if mobile LCP goes above 2.5 s (measured 2.3 s, B12).
+All three from Google Fonts (OFL), `font-display: swap`. The stylesheet is loaded without blocking render (`rel=preload` then switched to `stylesheet` on load, with a `<noscript>` fallback) after `preconnect` to both Google hosts. The woff2 files themselves are not preloaded because their Google URLs are hashed and change; self-host only if mobile LCP goes above 2.5 s (measured ~2.0 s across 3 Lighthouse mobile runs in B12).
 
 | Token (size) | Value | Role |
 |---|---|---|
@@ -227,7 +227,7 @@ Not used: continuous floating or breathing doodles (spec §8).
 
 Cream paper, name in `--text-hero` display, a highlighter stripe behind "Monet", `モネ` in `--font-deco` colour `--color-caramel-deep`. The hero image is `public/moods/idle.webp` on a sakura panel with `--radius-stage`, ink outline and `--shadow-sticker-lg` (same cutout as the stage, so it needs no extra file). Language toggle top-right; CTA is a primary pill.
 
-Built (B10): one centred column `max-w-lg`; order toggle, `h1` (name + `モネ` `aria-hidden`), intro in `--text-bubble`, CTA, then the panel (`idle.webp` 1200 x 1500, `fetchpriority="high"`, not lazy, `alt=""` because it is decorative and the stage image carries the alt; also preloaded in `index.html`) with one `sparkle.svg` 48 px at its top-right. The stripe is the `highlight-stripe` utility (`--color-highlight`, 0.35em tall, at the baseline). About is a card (`--radius-card`, ink border, `--shadow-sticker`, `--spacing-card`) with the title as an `h2` in `--text-h1`; footer is `paw.svg` 24 px (`aria-hidden`) + one `--text-small` line in `--color-text-muted`; sections are separated by `--spacing-section`.
+Built (B10, updated B12): one centred column `max-w-lg`; order toggle, `h1` (name + `モネ` `aria-hidden`), intro in `--text-bubble`, CTA, then the panel (`idle-800.webp` 800w / `idle.webp` 1200w via `srcSet` + `IDLE_SIZES`, `fetchpriority="high"`, not lazy, `alt=""` because it is decorative and the stage image carries the alt; also preloaded in `index.html` with `imagesrcset`/`imagesizes`) with one `sparkle.svg` 48 px at its top-right. The stripe is the `highlight-stripe` utility (`--color-highlight`, 0.35em tall, at the baseline). About is a card (`--radius-card`, ink border, `--shadow-sticker`, `--spacing-card`) with the title as an `h2` in `--text-h1`; footer is `paw.svg` 24 px (`aria-hidden`) + one `--text-small` line in `--color-text-muted`; sections are separated by `--spacing-section`.
 
 ## 4. Monet assets
 
@@ -283,6 +283,7 @@ Canva (private; do not paste into logs): folder "Monet" `https://www.canva.com/f
 | Path | Size | KB | Source | Canva |
 |---|---|---|---|---|
 | `public/moods/idle.webp` | 1200x1500 | 131 | DeEZ9MjFM6Q | container, page 1 |
+| `public/moods/idle-800.webp` | 800x1000 | 76 | DeEZ9MjFM6Q | 800 px LCP variant of `idle.webp` |
 | `public/moods/happy.webp` | 1200x1500 | 71 | DbvECdQlDtx | container, page 2 |
 | `public/moods/annoyed.webp` | 1200x1500 | 122 | DEwV8xRT7oL | container, page 3 |
 | `public/moods/eating.webp` | 1200x1500 | 101 | C6A2o3KS-vM | container, page 4 |
@@ -333,4 +334,4 @@ Size note: `monet-sofa-yawn.webp` (353 KB) is 3 KB over the 350 KB goal; its sof
 | 2026-12-07 | B13 (Frontend): language toggle built as 3.6 (secondary pill, `min-h-tap`, `--text-small`/600, `px-chip-x`); placed top-right of the page above the play scene until the hero (B10) exists, then it moves into the hero; no new token |
 | 2026-12-07 | B10 (Frontend): hero, About card and footer built as 3.9; added the `highlight-stripe` CSS utility (no new token); the language toggle moved into the hero |
 | 2026-12-07 | B11 (Frontend): gallery card 3.5 and lightbox 3.7 built. Cards use ragged-bottom grid (own aspect, no crop). Lightbox is a native `<dialog>` filling the viewport with `--color-overlay`; close sits on the image's top-right corner, prev/next on its side edges (overlapping by 12 px), counter chip at the bottom centre (all on the image so total height stays 85dvh). Focus ring inside the lightbox is `--color-surface` (paper), not ink, because ink is invisible on the scrim. Added `--animate-lightbox-in` (0.96 -> 1 fade, none under reduced motion) and the `lightbox-img` utility (90vw x 85dvh). Button names use `lightbox.close/prev/next` from spec §5 |
-| 2026-12-07 | B12 (Frontend): no token changes. Contrast measured for every text/background pair in use (ink on paper 14.9, paper-deep 12.4, caramel 5.9; ink-muted on paper 6.2, paper-deep 5.2; caramel-deep on paper 6.5): all pass AA. Added 480/800 px gallery thumbnails (6), non-blocking font stylesheet (2.3), `section#play` accessible name and focus ring |
+| 2026-12-07 | B12 (Frontend): no token changes. Contrast measured for every text/background pair in use (ink on paper 14.9, paper-deep 12.4, caramel 5.9; ink-muted on paper 6.2, paper-deep 5.2; caramel-deep on paper 6.5): all pass AA. Added 480/800 px gallery thumbnails (6), `idle-800.webp` LCP variant + intent-gated mood/gallery loading with no-blank stage swap, non-blocking font stylesheet (2.3), `section#play` accessible name and focus ring |
