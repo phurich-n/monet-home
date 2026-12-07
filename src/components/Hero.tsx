@@ -1,5 +1,6 @@
 import type { Locale } from "../engine/types";
 import { t } from "../i18n";
+import { IDLE_SIZES, MOOD_IMAGES } from "./moodImage";
 import { LanguageToggle } from "./LanguageToggle";
 
 interface HeroProps {
@@ -42,7 +43,9 @@ export function Hero({ lang, onToggleLang }: HeroProps) {
       <div className="relative mt-stack w-full overflow-hidden rounded-stage border-2 border-border bg-stage shadow-sticker-lg">
         {/* ภาพ LCP: ไม่ lazy, fetchpriority high, width/height กัน CLS (ไฟล์เดียวกับเวที จึงไม่ต้องมีไฟล์เพิ่ม) */}
         <img
-          src="/moods/idle.webp"
+          src={MOOD_IMAGES.idle.src}
+          srcSet={MOOD_IMAGES.idle.srcSet}
+          sizes={IDLE_SIZES}
           alt=""
           width={1200}
           height={1500}

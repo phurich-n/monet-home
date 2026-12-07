@@ -11,6 +11,11 @@ describe("MOOD_IMAGES", () => {
     expect(files).toContain(`/public${MOOD_IMAGES[mood].src}`);
   });
 
+  it("idle has an 800 px variant for the LCP srcset", () => {
+    expect(MOOD_IMAGES.idle.srcSet).toContain("/moods/idle-800.webp 800w");
+    expect(files).toContain("/public/moods/idle-800.webp");
+  });
+
   it("only play-pompom is a photo card, placed per DESIGN.md §4", () => {
     expect(MOOD_IMAGES["play-pompom"].card).toEqual({ left: "7%", top: "1.9%", width: "86%" });
     for (const mood of MOODS.filter((m) => m !== "play-pompom")) {

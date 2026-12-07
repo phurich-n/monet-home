@@ -1,10 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import type { KeyboardEvent as ReactKeyboardEvent, PointerEvent as ReactPointerEvent } from "react";
 import type { Locale } from "../engine/types";
+import { useAfterIntent } from "../hooks/afterIntent";
 import { GALLERY_PHOTOS, THUMB_SIZES, photoSrc, stepIndex, swipeDirection, thumbSrcSet } from "../gallery/gallery";
 import { t } from "../i18n";
 
 const TOTAL = GALLERY_PHOTOS.length;
+
+// GIF โปร่งใส 1x1 ใช้เป็น src จนกว่าจะถึงเวลาโหลดภาพย่อ (ไม่ขอเครือข่าย, ไม่โชว์ alt, ขนาดยังจองไว้ด้วย width/height กัน CLS)
+const PLACEHOLDER_SRC = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
 
 // ปุ่มไอคอนใน lightbox: หน้า secondary ตาม DESIGN.md §3.7; วงแหวนโฟกัสเป็นสี paper เพราะวงสีหมึกมองไม่เห็นบน scrim
 const ICON_BUTTON =
@@ -17,6 +21,8 @@ export function Gallery({ lang }: { readonly lang: Locale }) {
   const [index, setIndex] = useState<number | null>(null);
   // รูปที่โหลดไม่สำเร็จ (thumbnail หรือในลายบ็อกซ์) แสดง img.error แทน
   const [failed, setFailed] = useState<ReadonlySet<string>>(new Set());
+  // ภาพย่ออยู่ใต้จอ ห้ามแย่งแบนด์วิดท์กับภาพ LCP ตอนโหลด (lazy อย่างเดียวไม่พอ: มือถือช้าเบราว์เซอร์ขอครบทุกรูปที่อยู่ในระยะ)
+  const ready = useAfterIntent();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const openerRef = useRef<HTMLButtonElement | null>(null);
   const swipeStart = useRef<{ x: number; y: number } | null>(null);
@@ -75,13 +81,14 @@ export function Gallery({ lang }: { readonly lang: Locale }) {
                   <span className="flex aspect-square items-center justify-center p-stack text-small text-text-muted">{t(lang, "img.error")}</span>
                 ) : (
                   <img
-                    src={photoSrc(photo.id)}
-                    srcSet={thumbSrcSet(photo.id)}
+                    src={ready ? photoSrc(photo.id) : PLACEHOLDER_SRC}
+                    srcSet={ready ? thumbSrcSet(photo.id) : undefined}
                     sizes={THUMB_SIZES}
                     width={photo.width}
                     height={photo.height}
                     alt={photoAlt}
                     loading="lazy"
+                    fetchPriority="low"
                     decoding="async"
                     onError={() => markFailed(photo.id)}
                     className="block h-auto w-full rounded-photo"

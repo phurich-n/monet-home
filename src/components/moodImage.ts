@@ -9,6 +9,8 @@ export interface CardPlacement {
 
 export interface MoodImage {
   readonly src: string;
+  /** ตัวเลือกความกว้างของภาพ (มีเฉพาะ idle ซึ่งเป็น LCP) */
+  readonly srcSet?: string;
   readonly width: number;
   readonly height: number;
   /** null = cutout เต็มผืนผ้าใบเวที (inset-0) ที่ฝัง head anchor มาแล้ว */
@@ -23,8 +25,13 @@ const canvas = (mood: Mood): MoodImage => ({
   card: null,
 });
 
+/** ความกว้างที่ภาพ idle แสดงจริง: คอลัมน์ max-w-lg (32rem) ลบ gutter ทั้งสองข้าง ใช้ร่วมกันทั้ง hero และเวทีเพื่อให้เบราว์เซอร์เลือกไฟล์เดียวกัน */
+export const IDLE_SIZES = "(min-width: 32rem) 28rem, calc(100vw - 2rem)";
+const IDLE_SRCSET = "/moods/idle-800.webp 800w, /moods/idle.webp 1200w";
+
 export const MOOD_IMAGES: Readonly<Record<Mood, MoodImage>> = {
-  idle: canvas("idle"),
+  // idle เป็น LCP: มือถือโหลดไฟล์ 800 px (78 KB) แทน 1200 px (134 KB) ให้ภาพแรกมาเร็วขึ้น
+  idle: { ...canvas("idle"), srcSet: IDLE_SRCSET },
   happy: canvas("happy"),
   annoyed: canvas("annoyed"),
   eating: canvas("eating"),
