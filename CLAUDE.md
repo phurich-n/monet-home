@@ -15,7 +15,7 @@ Start here: `PRODUCT.md` (what and why), `GLOSSARY.md` (use its terms in code, d
 1. `game-ux-designer` → reads the README + photos, writes `docs/spec.md` (interactions, mood state machine, copy, accessibility, open questions).
 2. `visual-designer` → reads `docs/spec.md` + `docs/design-direction.md`, works in Canva (folder `Monet`), exports mood images to `public/moods/<mood-id>.<ext>`, gallery to `public/photos/`, props/cartoon to `public/assets/`, writes `DESIGN.md` (tokens, components, assets, changelog).
 3. `product-owner` → reads `docs/spec.md` + `DESIGN.md`, drafts `docs/backlog.md` (epics + stories with Given/When/Then AC); after owner approval creates them in Jira project **CAT**.
-4. `frontend-engineer` → reads the Jira ticket (its scope), builds one story at a time, moves it To Do → In Progress → In Review.
+4. `frontend-engineer` → reads the Jira ticket (its scope), builds one story at a time, moves it To Do → In Progress (the CAT board has no In Review status: "in review" is stated in comments and the story stays In Progress until QA passes → Done).
 5. `code-reviewer` → reviews the branch diff against `main` (ADR-0012), comments `APPROVE` / `CHANGES REQUESTED` on the ticket; blockers send it back to In Progress.
 6. `qa-tester` → after `APPROVE`, verifies the ticket's AC in a real browser, comments `Scenario | Result | Evidence`, moves it to Done (pass) or back to In Progress (fail).
 7. `release-engineer` → Vercel preview; production only after the owner says yes.
