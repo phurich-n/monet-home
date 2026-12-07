@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { HitZone } from "../engine/types";
 import { useMonet } from "../hooks/useMonet";
 import { AffectionMeter } from "./AffectionMeter";
@@ -14,7 +14,12 @@ export function PlayScene() {
   const [hearts, setHearts] = useState<readonly Heart[]>([]);
   const nextHeart = useRef(0);
 
-  const pet = (zone: HitZone, at: { x: number; y: number }) => {
+  // stroke ที่เกินความทนพุง (bellyTolerance) ยังสร้างหัวใจตอน mood เป็น happy/idle; พอเป็น annoyed ต้องเก็บทิ้ง
+  useEffect(() => {
+    if (mood === "annoyed") setHearts([]);
+  }, [mood]);
+
+  const pet =(zone: HitZone, at: { x: number; y: number }) => {
     dispatch({ type: "stroke", zone });
     // หัวใจเฉพาะตอนลูบได้จริง และไม่มีเมื่อ reduced motion (animationend ไม่ยิงด้วย จึงไม่ render เลย)
     if (mood !== "idle" && mood !== "happy") return;

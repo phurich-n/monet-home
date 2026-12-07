@@ -27,11 +27,11 @@ const zoneFromH = (x0: number, x1: number, y0: number, y1: number): ZoneRect => 
 export const ZONE_RECTS: Readonly<Record<HitZone, ZoneRect>> = {
   head: zoneFromH(-0.6, 0.6, -0.75, 0.05),
   chin: zoneFromH(-0.35, 0.35, 0.25, 0.75),
-  belly: zoneFromH(-0.6, 1.0, 0.9, 2.0), // belly ลากยังไม่เปิด (B5) ใช้แค่หาจุดหัวใจของชิป
+  belly: zoneFromH(-0.6, 1.0, 0.9, 2.0),
 };
 
-/** โซนที่ลากลูบได้ใน story นี้ (belly เป็นของ B5) */
-const DRAG_ZONES = ["head", "chin"] as const;
+/** โซนที่ลากลูบได้ (สามโซนไม่ซ้อนกัน ลำดับจึงไม่มีผล) */
+const DRAG_ZONES = ["head", "chin", "belly"] as const;
 
 export function zoneAt(xPct: number, yPct: number): HitZone | null {
   for (const zone of DRAG_ZONES) {

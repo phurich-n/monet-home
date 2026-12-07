@@ -12,7 +12,8 @@ describe("zoneAt", () => {
     expect(zoneAt(50, 25)).toBe("head");
     expect(zoneAt(50, 42)).toBe("chin");
     expect(zoneAt(50, 35)).toBeNull();
-    expect(zoneAt(50, 60)).toBeNull(); // belly ยังไม่เปิดให้ลาก
+    expect(zoneAt(50, 60)).toBe("belly");
+    expect(zoneAt(50, 80)).toBeNull();
   });
 });
 

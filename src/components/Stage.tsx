@@ -44,6 +44,8 @@ export function Stage({ mood, lang, hearts, onStroke, onActivity, onHeartDone }:
   }, []);
 
   const pettable = mood === "idle" || mood === "happy";
+  // annoyed ยังรับการลากเพื่อให้ได้ line "ยังงอนอยู่นะ" (engine ล็อกการลูบเอง) แต่เคอร์เซอร์ยังเป็น not-allowed
+  const strokeable = pettable || mood === "annoyed";
   // cursor ว่างนอกโซนตั้งใจ: ใน idle/happy ที่ไม่ได้ชี้โซนต้องเป็นเคอร์เซอร์ปกติ ไม่บอกว่าลูบได้หรือห้าม
   // sleeping: ลูบตรงไหนก็ปลุก (spec §3.1) จึงใช้เมาส์อุ้งเท้าทั้งเวที; mood อื่นคือ "ไม่ใช่ตอนนี้"
   const cursor =
@@ -67,14 +69,14 @@ export function Stage({ mood, lang, hearts, onStroke, onActivity, onHeartDone }:
       return;
     }
     e.currentTarget.setPointerCapture(e.pointerId);
-    tracker.current.start(pettable ? zoneAt(p.x, p.y) : null, e.clientX, e.clientY);
+    tracker.current.start(strokeable ? zoneAt(p.x, p.y) : null, e.clientX, e.clientY);
   };
 
   const onPointerMove = (e: React.PointerEvent) => {
     const p = toPct(e);
     if (!p) return;
-    const zone = pettable ? zoneAt(p.x, p.y) : null;
-    setOverZone(zone !== null);
+    const zone = strokeable ? zoneAt(p.x, p.y) : null;
+    setOverZone(pettable && zone !== null);
     if (!e.currentTarget.hasPointerCapture(e.pointerId) || !zone) {
       // ยังไม่ได้กด หรืออยู่นอกโซน: ให้ tracker รีเซ็ตระยะ
       tracker.current.move(null, e.clientX, e.clientY);
