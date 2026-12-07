@@ -35,6 +35,8 @@ export function Gallery({ lang }: { readonly lang: Locale }) {
   const step = (delta: -1 | 1) => setIndex((i) => (i === null ? i : stepIndex(i, delta, TOTAL)));
 
   const onKeyDown = (e: ReactKeyboardEvent) => {
+    // Alt+← / Alt+→ คือย้อนกลับ/ไปข้างหน้าของเบราว์เซอร์ ห้ามแย่งปุ่ม
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
     if (e.key === "ArrowLeft") step(-1);
     else if (e.key === "ArrowRight") step(1);
   };
