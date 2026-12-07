@@ -7,6 +7,7 @@ import {
   toSaved,
   treatsLeft,
 } from "../engine/engine";
+import { t } from "../i18n";
 import { FIRST_VISIT, parseSaved, serializeSaved, STORAGE_KEY } from "../engine/saved";
 import type { EngineEvent, Line, Locale, Mood, MonetState, SavedData } from "../engine/types";
 
@@ -102,6 +103,9 @@ export function useMonet(): UseMonet {
   // <html lang> ต้องตามภาษาเสมอ (WCAG 3.1.1); layout effect รันก่อน paint แรก จึงไม่มีช่วงที่ lang ผิดให้เห็น
   useLayoutEffect(() => {
     document.documentElement.lang = monet.lang;
+    // title และ meta description ตามภาษาเดียวกัน (ค่าเริ่มต้น th อยู่ใน index.html)
+    document.title = t(monet.lang, "meta.title");
+    document.querySelector('meta[name="description"]')?.setAttribute("content", t(monet.lang, "meta.description"));
   }, [monet.lang]);
 
   return {

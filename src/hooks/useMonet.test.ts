@@ -46,6 +46,12 @@ beforeEach(() => {
   hidden = false;
   Object.defineProperty(document, "hidden", { configurable: true, get: () => hidden });
   localStorage.clear();
+  // index.html ไม่ได้โหลดใน jsdom จึงสร้าง meta description เอง
+  if (!document.querySelector('meta[name="description"]')) {
+    const meta = document.createElement("meta");
+    meta.name = "description";
+    document.head.append(meta);
+  }
 });
 
 afterEach(() => {
@@ -128,12 +134,15 @@ describe("useMonet storage", () => {
     h.unmount();
   });
 
-  it("keeps <html lang> in step with the locale: saved en, then setLang both ways", () => {
+  it("keeps <html lang>, title and meta description in step with the locale: saved en, then setLang both ways", () => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...FIRST_VISIT, lang: "en" }));
     const h = mountHook();
     expect(document.documentElement.lang).toBe("en");
+    expect(document.title).toBe("Monet | A tortie ex-stray");
     act(() => h.get().dispatch({ type: "setLang", lang: "th" }));
     expect(document.documentElement.lang).toBe("th");
+    expect(document.title).toBe("โมเน่ | แมวสามสีอดีตแมวจร");
+    expect(document.querySelector('meta[name="description"]')?.getAttribute("content")).toContain("แมวสามสี");
     act(() => h.get().dispatch({ type: "setLang", lang: "en" }));
     expect(document.documentElement.lang).toBe("en");
     h.unmount();

@@ -12,6 +12,8 @@ export type UiKey =
   | "hero.title"
   | "hero.sub"
   | "hero.cta"
+  | "meta.title"
+  | "meta.description"
   | "stage.hint"
   | "btn.treat"
   | "btn.treat.disabled"
@@ -43,6 +45,8 @@ export const uiTh: UiDictionary = {
   "hero.title": "โมเน่",
   "hero.sub": "แมวสามสีอดีตแมวจร ตอนนี้เป็นเจ้าของบ้านแล้ว",
   "hero.cta": "มาเล่นกับโมเน่",
+  "meta.title": "โมเน่ | แมวสามสีอดีตแมวจร",
+  "meta.description": "แมวสามสีอดีตแมวจร ตอนนี้เป็นเจ้าของบ้านแล้ว มาเล่นกับโมเน่",
   "stage.hint": "ลูบหัว เกาคาง ให้ขนม หรือโยนของเล่นก็ได้นะ",
   "btn.treat": "ขนม {n}",
   "btn.treat.disabled": "ขนมหมด อีก {m} นาที",
@@ -91,6 +95,8 @@ export const uiEn: UiDictionary = {
   "hero.title": "Monet",
   "hero.sub": "A tortie ex-stray who now runs the house",
   "hero.cta": "Play with Monet",
+  "meta.title": "Monet | A tortie ex-stray",
+  "meta.description": "A tortie ex-stray who now runs the house. Play with Monet",
   "stage.hint": "Head and chin, please. Or a treat. Or a toy.",
   "btn.treat": "Treat ({n} left)",
   "btn.treat.disabled": "No treats. Back in {m} min",
