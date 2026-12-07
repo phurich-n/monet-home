@@ -89,6 +89,8 @@ All three from Google Fonts (OFL). Preload Mali 700 and IBM Plex Sans Thai 400/6
 | `--text-small` | `0.875rem` | meter number, captions, footer (body, 400) |
 | `--text-deco` | `1.25rem` | katakana accent (deco, 700) |
 
+Naming rule: `--text-*` (size) and `--color-*` share the `text-` class prefix, so size and colour token names must stay disjoint (e.g. a colour named `body` or `small` would collide with `text-body`/`text-small`). Frontend resets Tailwind's default scales, so only tokens in this file generate classes.
+
 Pair each with a `--text-*--line-height` (hero 1.1, h1 1.2, h2 1.3, bubble 1.5, body 1.7, button 1.25, small 1.5, deco 1.2). Minimum text size 14 px.
 
 ### 2.4 Spacing

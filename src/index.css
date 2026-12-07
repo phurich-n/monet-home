@@ -5,6 +5,16 @@
  * static = ให้ตัวแปรถูกปล่อยออกมาครบแม้ยังไม่มี component ใช้ (Tailwind ปกติตัดตัวที่ไม่ได้ใช้ทิ้ง)
  */
 @theme static {
+  /* ล้าง scale เริ่มต้นของ Tailwind เพื่อให้ใช้ได้เฉพาะโทเคนใน DESIGN.md (ADR-0009); --spacing ฐาน 4px คงไว้ */
+  --color-*: initial;
+  --font-*: initial;
+  --text-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --spacing-*: initial;
+  --ease-*: initial;
+  --animate-*: initial;
+
   /* 2.1 สี primitive */
   --color-paper: #fff8ec;
   --color-paper-deep: #efe3cc;
