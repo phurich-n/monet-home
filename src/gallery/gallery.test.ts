@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { GALLERY_PHOTOS, photoSrc, stepIndex, swipeDirection } from "./gallery";
+import { GALLERY_PHOTOS, THUMB_WIDTHS, photoSrc, stepIndex, swipeDirection } from "./gallery";
 
 describe("gallery", () => {
   it("has the 11 photos of DESIGN.md", () => {
@@ -37,6 +37,7 @@ describe("gallery boundaries", () => {
   it("every gallery id has a file in public/photos", () => {
     for (const { id } of GALLERY_PHOTOS) {
       expect(photoFiles.some((f) => f.endsWith(photoSrc(id))), id).toBe(true);
+      for (const w of THUMB_WIDTHS) expect(photoFiles.some((f) => f.endsWith(`monet-${id}-${w}.webp`)), `${id} ${w}`).toBe(true);
     }
   });
 });

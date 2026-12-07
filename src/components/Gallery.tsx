@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { KeyboardEvent as ReactKeyboardEvent, PointerEvent as ReactPointerEvent } from "react";
 import type { Locale } from "../engine/types";
-import { GALLERY_PHOTOS, photoSrc, stepIndex, swipeDirection } from "../gallery/gallery";
+import { GALLERY_PHOTOS, THUMB_SIZES, photoSrc, stepIndex, swipeDirection, thumbSrcSet } from "../gallery/gallery";
 import { t } from "../i18n";
 
 const TOTAL = GALLERY_PHOTOS.length;
@@ -76,6 +76,8 @@ export function Gallery({ lang }: { readonly lang: Locale }) {
                 ) : (
                   <img
                     src={photoSrc(photo.id)}
+                    srcSet={thumbSrcSet(photo.id)}
+                    sizes={THUMB_SIZES}
                     width={photo.width}
                     height={photo.height}
                     alt={photoAlt}

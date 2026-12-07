@@ -17,6 +17,13 @@ export type PhotoId = (typeof GALLERY_PHOTOS)[number]["id"];
 
 export const photoSrc = (id: PhotoId): string => `/photos/monet-${id}.webp`;
 
+/** ภาพย่อที่ scripts/make-photo-thumbs.sh สร้าง (ต้นฉบับเก็บไว้ให้ lightbox) */
+export const THUMB_WIDTHS = [480, 800] as const;
+export const thumbSrcSet = (id: PhotoId): string => THUMB_WIDTHS.map((w) => `/photos/monet-${id}-${w}.webp ${w}w`).join(", ");
+
+/** ความกว้างที่ภาพย่อแสดงจริง: 3 คอลัมน์ (~15rem) ตั้งแต่ 48rem ขึ้นไป ต่ำกว่านั้น 2 คอลัมน์ ~45vw */
+export const THUMB_SIZES = "(min-width: 48rem) 15rem, 45vw";
+
 /** ระยะปัดแนวนอนขั้นต่ำ (px) ที่นับว่าเป็นการเลื่อนรูป ไม่ใช่การแตะเลื่อนมือ */
 export const SWIPE_MIN_PX = 48;
 
