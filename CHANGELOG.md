@@ -5,6 +5,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions: [Sem
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-07
+
 ### Added
 - Quiet time: after 45 s without input Monet yawns for 2 s and then falls asleep (the clock stops while the tab is hidden); the first touch wakes her (she looks curious, then goes back to idle and says she is awake); every minute without input her affection drops by 1 (never below 0); each time she settles back to idle she may say an idle line.
 - Memory: Monet remembers your affection, how many treats you used (the 3-per-10-minutes limit survives a reload), whether she has already had her peak moment, the sound setting and the language; a visitor who returns after more than an hour is greeted with a curious look and a welcome-back line. The page still works with browser storage blocked.
