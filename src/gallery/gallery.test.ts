@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { GALLERY_PHOTOS, stepIndex, swipeDirection } from "./gallery";
+import { GALLERY_PHOTOS, photoSrc, stepIndex, swipeDirection } from "./gallery";
 
 describe("gallery", () => {
   it("has the 11 photos of DESIGN.md", () => {
@@ -17,5 +17,26 @@ describe("gallery", () => {
     expect(swipeDirection(80, 5)).toBe(-1);
     expect(swipeDirection(-20, 0)).toBe(0);
     expect(swipeDirection(-80, 70)).toBe(0);
+  });
+});
+
+// import.meta.glob ของ Vite แทน node:fs (โปรเจกต์ไม่มี @types/node)
+const photoFiles = Object.keys(import.meta.glob("../../public/photos/*.webp"));
+
+describe("gallery boundaries", () => {
+  it("swipeDirection: exactly 48 px counts, 47 does not", () => {
+    expect(swipeDirection(-48, 0)).toBe(1);
+    expect(swipeDirection(-47, 0)).toBe(0);
+  });
+
+  it("swipeDirection: dx must be at least 1.5x dy", () => {
+    expect(swipeDirection(-90, 60)).toBe(1);
+    expect(swipeDirection(-89, 60)).toBe(0);
+  });
+
+  it("every gallery id has a file in public/photos", () => {
+    for (const { id } of GALLERY_PHOTOS) {
+      expect(photoFiles.some((f) => f.endsWith(photoSrc(id))), id).toBe(true);
+    }
   });
 });
