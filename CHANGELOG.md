@@ -6,6 +6,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions: [Sem
 ## [Unreleased]
 
 ### Added
+- Quiet time: after 45 s without input Monet yawns for 2 s and then falls asleep (the clock stops while the tab is hidden); the first touch wakes her (she looks curious, then goes back to idle and says she is awake); every minute without input her affection drops by 1 (never below 0); each time she settles back to idle she may say an idle line.
+- Memory: Monet remembers your affection, how many treats you used (the 3-per-10-minutes limit survives a reload), whether she has already had her peak moment, the sound setting and the language; a visitor who returns after more than an hour is greeted with a curious look and a welcome-back line. The page still works with browser storage blocked.
 - The browser tab title and the search description now follow the page language (Thai by default, English after the toggle).
 - The play scene now has a name for screen readers ("Play with Monet") and shows a focus ring when the hero button moves keyboard focus to it.
 - Gallery thumbnails now load small 480/800 px copies of each photo (about 350 KB instead of 2 MB for all 11); the lightbox still opens the full-size photo.
