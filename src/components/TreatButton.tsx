@@ -5,6 +5,9 @@ import { t } from "../i18n";
 /** ระยะขยับก่อนนับเป็นการลาก ไม่งั้นการแตะที่นิ้วสั่นเล็กน้อยจะกลายเป็นลาก */
 const DRAG_THRESHOLD_PX = 8;
 
+/** click หลัง pointerup มาถึงภายในไม่กี่ ms; เกินนี้ถือว่าเป็นการกดใหม่ */
+const CLICK_AFTER_DRAG_MS = 100;
+
 interface TreatButtonProps {
   readonly lang: Locale;
   readonly treatsLeft: number;
@@ -25,7 +28,8 @@ export function TreatButton({ lang, treatsLeft, minutesUntilTreat, stageRef, onF
   const [ghost, setGhost] = useState<Ghost | null>(null);
   const drag = useRef<{ id: number; x: number; y: number; active: boolean } | null>(null);
   // drag ที่ปล่อยบนปุ่มเองยังยิง click ตามมา ต้องกลืนทิ้งไม่งั้นให้ขนมซ้ำสองชิ้น
-  const swallowClick = useRef(false);
+  // เก็บเป็นช่วงเวลาสั้นๆ ไม่ใช่ flag: pointercancel ไม่มี click ตาม flag จึงค้างแล้วกลืนการกดครั้งถัดไป
+  const swallowClickUntil = useRef(0);
 
   const empty = treatsLeft === 0;
 
@@ -54,7 +58,7 @@ export function TreatButton({ lang, treatsLeft, minutesUntilTreat, stageRef, onF
     if (!d || d.id !== e.pointerId) return;
     drag.current = null;
     if (!d.active) return; // แตะเฉยๆ ให้ click จัดการ
-    swallowClick.current = true;
+    if (drop) swallowClickUntil.current = performance.now() + CLICK_AFTER_DRAG_MS;
     setGhost(null);
     onOverStage(false);
     if (drop && overStage(e)) onFeed();
@@ -67,10 +71,7 @@ export function TreatButton({ lang, treatsLeft, minutesUntilTreat, stageRef, onF
         // aria-disabled แทน disabled: ยังโฟกัสและกดได้ เพื่อให้เอนจินพูด feed.empty ตามที่ AC กำหนด
         aria-disabled={empty}
         onClick={() => {
-          if (swallowClick.current) {
-            swallowClick.current = false;
-            return;
-          }
+          if (performance.now() < swallowClickUntil.current) return;
           onFeed();
         }}
         // Enter ยิง click ทุก keydown ที่ค้าง จึงกัน auto-repeat ไว้
