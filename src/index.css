@@ -78,7 +78,13 @@
   --animate-heart-float: heart-float 900ms var(--ease-soft) forwards;
   --animate-pompom-arc: pompom-arc 900ms linear forwards;
   --animate-sparkle-burst: sparkle-burst 1100ms var(--ease-soft) forwards;
+  --animate-lightbox-in: lightbox-in 250ms var(--ease-soft) both;
 
+  /* ภาพใน lightbox เฟดและขยาย 0.96 -> 1 ตอนเปิด (DESIGN.md §3.7) */
+  @keyframes lightbox-in {
+    from { opacity: 0; transform: scale(0.96); }
+    to { opacity: 1; transform: none; }
+  }
   @keyframes pop {
     from { transform: scale(0.94); }
     to { transform: scale(1); }
@@ -134,6 +140,12 @@
   touch-action: none;
 }
 
+/* ภาพใน lightbox ไม่เกิน 90vw x 85vh (DESIGN.md §3.7); dvh กันแถบ URL มือถือ */
+@utility lightbox-img {
+  max-width: 90vw;
+  max-height: 85dvh;
+}
+
 /* จุดหมุนของ pop = head anchor 50% / 32% (DESIGN.md §2.6, §3.4) */
 @utility origin-head {
   transform-origin: 50% 32%;
@@ -173,6 +185,7 @@
     --animate-heart-float: none;
     --animate-pompom-arc: none;
     --animate-sparkle-burst: none;
+    --animate-lightbox-in: none;
     --duration-fast: 0ms;
     --duration-pop: 0ms;
     --duration-slow: 0ms;
@@ -198,4 +211,10 @@
     outline: 2px solid var(--color-focus);
     outline-offset: 2px;
   }
+}
+
+/* กันหน้าหลังเลื่อนขณะ lightbox เปิด: ::backdrop ต้องเป็น scroll container ก่อน overscroll-behavior ถึงจะมีผล (modern-web-guidance) */
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
 }

@@ -1,6 +1,7 @@
 import { useMonet } from "../hooks/useMonet";
 import { About } from "./About";
 import { Footer } from "./Footer";
+import { Gallery } from "./Gallery";
 import { Hero } from "./Hero";
 import { PlayScene } from "./PlayScene";
 
@@ -12,7 +13,7 @@ export function App() {
       <Hero lang={lang} onToggleLang={(next) => dispatch({ type: "setLang", lang: next })} />
       <main>
         <PlayScene monet={monet} />
-        {/* B11 วาง gallery ระหว่าง play กับ about (spec §2) */}
+        <Gallery lang={lang} />
         <About lang={lang} />
       </main>
       <Footer lang={lang} />
