@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { HitZone } from "../engine/types";
 import type { UseMonet } from "../hooks/useMonet";
+import { t } from "../i18n";
 import { usePurr } from "../hooks/usePurr";
 import { AffectionMeter } from "./AffectionMeter";
 import { PeakBurst } from "./PeakBurst";
@@ -49,7 +50,11 @@ export function PlayScene({ monet }: { readonly monet: UseMonet }) {
   };
 
   return (
-    <section id="play" tabIndex={-1} className="mx-auto flex w-full max-w-lg flex-col gap-stack px-gutter py-section outline-none">
+    // ไม่ใส่ outline-none: ได้โฟกัสจากปุ่ม CTA ด้วยคีย์บอร์ดแล้ววง :focus-visible ระดับ global ต้องโผล่ (WCAG 2.4.7)
+    <section id="play" aria-labelledby="play-title" tabIndex={-1} className="mx-auto flex w-full max-w-lg flex-col gap-stack px-gutter py-section">
+      <h2 id="play-title" className="sr-only">
+        {t(lang, "play.title")}
+      </h2>
       <AffectionMeter affection={affection} peakSeen={peakSeen} lang={lang} />
       <Stage
         mood={mood}

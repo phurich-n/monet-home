@@ -27,6 +27,7 @@ export type UiKey =
   | "zone.chin"
   | "zone.belly"
   | "meter.label"
+  | "play.title"
   | "gallery.title"
   | "about.title"
   | "about.body"
@@ -60,6 +61,7 @@ export const uiTh: UiDictionary = {
   "zone.chin": "เกาคาง",
   "zone.belly": "ลูบพุง",
   "meter.label": "ความรัก {v}/100",
+  "play.title": "เล่นกับโมเน่",
   "gallery.title": "อัลบั้มโมเน่",
   "about.title": "รู้จักโมเน่",
   "about.body":
@@ -110,6 +112,7 @@ export const uiEn: UiDictionary = {
   "zone.chin": "Scratch chin",
   "zone.belly": "Rub belly",
   "meter.label": "Affection {v}/100",
+  "play.title": "Play with Monet",
   "gallery.title": "Monet's photos",
   "about.title": "Meet Monet",
   "about.body":
