@@ -76,7 +76,7 @@ Rules: body text is always `--color-ink` on paper or a pastel; never white on pa
 | `--font-body` | `"IBM Plex Sans Thai", ui-sans-serif, sans-serif` | weights 400, 500, 600. Line height 1.7 for paragraphs, 1.5 for UI |
 | `--font-deco` | `"Zen Maru Gothic", sans-serif` | weight 700, katakana accents only (モネ, にゃん), `aria-hidden` |
 
-All three from Google Fonts (OFL). Preload Mali 700 and IBM Plex Sans Thai 400/600; `font-display: swap`.
+All three from Google Fonts (OFL), `font-display: swap`. The stylesheet is loaded without blocking render (`rel=preload` then switched to `stylesheet` on load, with a `<noscript>` fallback) after `preconnect` to both Google hosts. The woff2 files themselves are not preloaded because their Google URLs are hashed and change; self-host only if mobile LCP goes above 2.5 s (measured 2.3 s, B12).
 
 | Token (size) | Value | Role |
 |---|---|---|

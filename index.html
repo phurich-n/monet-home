@@ -15,15 +15,9 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="preload"
-      as="style"
-      href="https://fonts.googleapis.com/css2?family=Mali:wght@600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Zen+Maru+Gothic:wght@700&display=swap"
-    />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Mali:wght@600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Zen+Maru+Gothic:wght@700&display=swap"
-    />
+    <!-- ฟอนต์ไม่บล็อกการ render: preload แล้วสลับเป็น stylesheet ตอนโหลดเสร็จ (display=swap กัน FOIT) -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Mali:wght@600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Zen+Maru+Gothic:wght@700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mali:wght@600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Zen+Maru+Gothic:wght@700&display=swap" /></noscript>
   </head>
   <body>
     <div id="root"></div>
