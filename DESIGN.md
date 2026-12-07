@@ -212,6 +212,7 @@ Flat fills, 3.5 px ink stroke, round joins. Decorative: `aria-hidden`, `alt=""`.
 | heart | `public/assets/props/heart.svg` | floating stroke hearts, meter icon | 24, 40 |
 | sparkle | `public/assets/props/sparkle.svg` | full-meter, stage corners, hero | 24 to 64 |
 | paw | `public/assets/props/paw.svg` | footer, empty states, list bullet | 24, 40 |
+| paw cursor | `public/assets/props/paw-cursor.svg` | CSS cursor over the head/chin zones (hotspot 16,16) | 32 |
 | motion lines | `public/assets/props/motion-lines.svg` | beside the pompom/wand while it moves | 40 to 64 |
 | katakana | text (`--font-deco`) | モネ next to the hero name | `--text-deco` |
 | highlighter stripe | CSS: `--color-highlight` block, 0.35em tall, behind the key word | titles | n/a |

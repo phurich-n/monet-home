@@ -27,12 +27,24 @@ export function Stage({ mood, lang, hearts, onStroke, onActivity, onHeartDone }:
   const tracker = useRef(createStrokeTracker());
   const { src, width, height, card } = MOOD_IMAGES[mood];
 
-  // โหลดภาพ mood อื่นล่วงหน้า (ภาพละไม่กี่สิบ KB) ไม่งั้นลูบแล้ว mood เปลี่ยนจะเห็นภาพหายแวบหนึ่ง
+  // โหลดภาพ mood อื่นล่วงหน้า (รวมราว 830 KB) ไม่งั้นลูบแล้ว mood เปลี่ยนจะเห็นภาพหายแวบหนึ่ง
+  // รอจนเบราว์เซอร์ว่างหลังโหลดหน้าเสร็จ และ fetchPriority ต่ำ เพื่อไม่แย่งแบนด์วิดท์กับภาพแรก
   useEffect(() => {
-    for (const m of Object.values(MOOD_IMAGES)) new Image().src = m.src;
+    const preload = () => {
+      for (const m of Object.values(MOOD_IMAGES)) {
+        const img = new Image();
+        img.fetchPriority = "low";
+        img.src = m.src;
+      }
+    };
+    const idle = () => ("requestIdleCallback" in window ? requestIdleCallback(preload) : setTimeout(preload, 1));
+    if (document.readyState === "complete") idle();
+    else window.addEventListener("load", idle, { once: true });
+    return () => window.removeEventListener("load", idle);
   }, []);
 
   const pettable = mood === "idle" || mood === "happy";
+  // cursor ว่างนอกโซนตั้งใจ: ใน idle/happy ที่ไม่ได้ชี้โซนต้องเป็นเคอร์เซอร์ปกติ ไม่บอกว่าลูบได้หรือห้าม
   // sleeping: ลูบตรงไหนก็ปลุก (spec §3.1) จึงใช้เมาส์อุ้งเท้าทั้งเวที; mood อื่นคือ "ไม่ใช่ตอนนี้"
   const cursor =
     mood === "sleeping" || (pettable && overZone) ? "cursor-paw" : pettable ? "" : "cursor-not-allowed";
