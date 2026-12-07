@@ -15,6 +15,9 @@ export function SpeechBubble({ line, lang }: SpeechBubbleProps) {
   // ส่วนสลับภาษาแล้ว lang ไม่ตรง ข้อความจึงว่างเอง (การลบไม่ถูกอ่านซ้ำ, spec §6)
   const [announced, setAnnounced] = useState<{ id: number; lang: Locale } | null>(null);
   const lineId = line?.id;
+  // สลับภาษาแล้วล้างทิ้ง ไม่งั้นสลับกลับภาษาเดิมจะ lang ตรงอีกครั้งแล้วประกาศซ้ำ (th→en→th)
+  // ต้องประกาศก่อน effect ข้างล่าง เพื่อให้ตอน mount line แรกเขียนทับหลังล้าง
+  useEffect(() => setAnnounced(null), [lang]);
   useEffect(() => {
     if (lineId !== undefined) setAnnounced({ id: lineId, lang });
     // lang ตั้งใจไม่เป็น dependency: สลับภาษาต้องไม่ทำให้ประกาศใหม่
@@ -22,7 +25,7 @@ export function SpeechBubble({ line, lang }: SpeechBubbleProps) {
   const live = line && announced?.id === line.id && announced.lang === lang ? text : "";
 
   return (
-    <div className="relative mx-auto mt-stack w-full max-w-md">
+    <div className="relative mx-auto w-full max-w-md">
       {/* หางชี้ขึ้นไปหาโมเน่บนเวที: สี่เหลี่ยมหมุนที่ขอบบนเสมอกับกรอบ */}
       <span
         aria-hidden="true"
@@ -41,7 +44,8 @@ export function SpeechBubble({ line, lang }: SpeechBubbleProps) {
           {text}
         </p>
       </div>
-      <p aria-live="polite" className="sr-only">
+      {/* key = id: line ใหม่ที่ข้อความเหมือนเดิมก็ต้องประกาศ ซึ่ง React จะไม่แตะ DOM ถ้าข้อความเท่าเดิม */}
+      <p key={line?.id ?? "hint"} aria-live="polite" className="sr-only">
         {live}
       </p>
     </div>
