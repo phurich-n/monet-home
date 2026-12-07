@@ -64,30 +64,31 @@ Build tasks (B*) become Jira stories in **CAT**; `product-owner` adds the keys h
 
 ### Phase 2: Backlog (`product-owner`)
 - [ ] P1: `docs/backlog.md`: epics and stories for B1–B12, with Given/When/Then AC, spec §, and `DESIGN.md` components → **owner gate**.
-- [ ] P2: Create them in Jira CAT; record the keys in this file.
+- [x] P2: Created in Jira CAT (CAT-1..8 epics, CAT-9..22 stories); keys recorded in the table below.
 
 ### Phase 3: Build (`frontend-engineer` → `qa-tester`)
 Ordered so the riskiest work (engine, belly trap) comes first. Sizes: S = 1–2 files, M = 3–5 files.
 
-| Task | Story | AC (summary) | Depends on | Size |
-|---|---|---|---|---|
-| **B1** | Scaffold: Bun/Vite/React/TS strict/Tailwind v4/Vitest; `@theme` from `DESIGN.md`; empty page deployed as a preview | `bun run build`, `bun run test` and `tsc` pass; the preview URL renders; no hard-coded colors | V2 | S |
-| **B2** | Mood engine (pure module) + tests | All §4 transitions and priorities; belly tolerance 3–5 and its 6 s reset; treat 3 per 10 min; idle 45 s → yawn → sleep, paused while hidden; decay floor 0; peak only once. All tested with fake timers | spec | M |
-| **B3** | Stage + meter + speech bubble, rendering `idle` via `useMonet` | Stage ≤ 70vh, `touch-action: none`; meter `role="meter"`; bubble `aria-live`; alt text changes with the mood | B1, B2, V3 | M |
-| **O1** | **Owner action** after B3 is merged: run `/pstack:create-verification-skill` to create a project skill that drives the site like a visitor (pet, feed, toys). `frontend-engineer` and `qa-tester` use it from then on | the skill exists in `.claude/skills/` and passes one pet → happy run | B3 | — |
-| **B4** | Pet head/chin (drag zones + chips + keyboard) → `happy` | 40 px = 1 stroke; 3 strokes in 2 s → `happy`; Enter/Space = 1 stroke, auto-repeat ignored | B3 | M |
-| **B5** | Belly trap → `annoyed` | Over the tolerance → `annoyed` 4 s, −5 affection, petting locked with the "still sulking" copy | B4 | S |
-| — | **Checkpoint A: owner playtests the belly trap** (preview URL); tune the numbers in the engine constants | | | |
-| **B6** | Feed treat (drag or button) + cooldown | → `eating` 3 s → `happy` 3 s; +3; disabled label with minutes left; ends `annoyed`; wakes her from sleep | B3 | M |
-| **B7** | Toys: pompom + wand | Pompom: arc → `curious` → `play-pompom`. Wand: 3 direction changes = 1 wiggle. 1.5 s cooldown; button and keyboard paths | B3 | M |
-| **B8** | Idle → yawn → sleep, decay, peak moment | 45 s → `yawn` 2 s → `sleeping`; first input wakes her via `curious`; first time at 100 → sleep + trust line, once | B3 | S |
-| **B9** | Persistence + welcome back + sound toggle | `monet:v1` read/write in try/catch, works with storage blocked; `lastVisit` > 1 h → `curious` + welcome line; muted by default and persisted | B6, B8 | M |
-| — | **Checkpoint B: the full play loop works end to end on a phone** | | | |
-| **B13** | Language toggle (th/en) | All strings come from typed `th`/`en` dictionaries (from B3 onward); the toggle switches copy, alt text and `<html lang>`; the choice persists; the default is Thai | B3, B9 | S |
-| **B10** | Hero + About + footer | Copy from spec §5; CTA scrolls to the stage; hero image has `fetchpriority="high"` | B1, V3 | S |
-| **B11** | Gallery + lightbox | Grid of `public/photos/`; lightbox with Esc, ←/→, swipe; focus trapped and returned to the thumbnail | B1, V5 | M |
-| **B12** | Polish: reduced motion, a11y and performance pass | Reduced motion gives instant swaps and no particles; axe shows no serious issues; mobile Lighthouse LCP < 2.5 s and CLS < 0.1 | all | S |
-| — | **Checkpoint C: QA full regression + Lighthouse; `CHANGELOG.md` `[Unreleased]` complete** | | | |
+| Task | Story | AC (summary) | Depends on | Size | Jira |
+|---|---|---|---|---|---|
+| **B1** | Scaffold: Bun/Vite/React/TS strict/Tailwind v4/Vitest; `@theme` from `DESIGN.md`; empty page deployed as a preview | `bun run build`, `bun run test` and `tsc` pass; the preview URL renders; no hard-coded colors | V2 | S | CAT-9 |
+| **B2** | Mood engine (pure module) + tests | All §4 transitions and priorities; belly tolerance 3–5 and its 6 s reset; treat 3 per 10 min; idle 45 s → yawn → sleep, paused while hidden; decay floor 0; peak only once. All tested with fake timers | spec | M | CAT-10 |
+| **H1** | `useMonet` hook + `th`/`en` line dictionaries (added after the backlog split) | See `docs/backlog.md` H1 | B1, B2 | S | CAT-11 |
+| **B3** | Stage + meter + speech bubble, rendering `idle` via `useMonet` | Stage ≤ 70vh, `touch-action: none`; meter `role="meter"`; bubble `aria-live`; alt text changes with the mood | B1, B2, V3 | M | CAT-12 |
+| **O1** | **Owner action** after B3 is merged: run `/pstack:create-verification-skill` to create a project skill that drives the site like a visitor (pet, feed, toys). `frontend-engineer` and `qa-tester` use it from then on | the skill exists in `.claude/skills/` and passes one pet → happy run | B3 | — | — |
+| **B4** | Pet head/chin (drag zones + chips + keyboard) → `happy` | 40 px = 1 stroke; 3 strokes in 2 s → `happy`; Enter/Space = 1 stroke, auto-repeat ignored | B3 | M | CAT-13 |
+| **B5** | Belly trap → `annoyed` | Over the tolerance → `annoyed` 4 s, −5 affection, petting locked with the "still sulking" copy | B4 | S | CAT-14 |
+| — | **Checkpoint A: owner playtests the belly trap** (preview URL); tune the numbers in the engine constants | | | | — |
+| **B6** | Feed treat (drag or button) + cooldown | → `eating` 3 s → `happy` 3 s; +3; disabled label with minutes left; ends `annoyed`; wakes her from sleep | B3 | M | CAT-15 |
+| **B7** | Toys: pompom + wand | Pompom: arc → `curious` → `play-pompom`. Wand: 3 direction changes = 1 wiggle. 1.5 s cooldown; button and keyboard paths | B3 | M | CAT-16 |
+| **B8** | Idle → yawn → sleep, decay, peak moment | 45 s → `yawn` 2 s → `sleeping`; first input wakes her via `curious`; first time at 100 → sleep + trust line, once | B3 | S | CAT-17 |
+| **B9** | Persistence + welcome back + sound toggle | `monet:v1` read/write in try/catch, works with storage blocked; `lastVisit` > 1 h → `curious` + welcome line; muted by default and persisted | B6, B8 | M | CAT-18 |
+| — | **Checkpoint B: the full play loop works end to end on a phone** | | | | — |
+| **B13** | Language toggle (th/en) | All strings come from typed `th`/`en` dictionaries (from B3 onward); the toggle switches copy, alt text and `<html lang>`; the choice persists; the default is Thai | B3, B9 | S | CAT-19 |
+| **B10** | Hero + About + footer | Copy from spec §5; CTA scrolls to the stage; hero image has `fetchpriority="high"` | B1, V3 | S | CAT-20 |
+| **B11** | Gallery + lightbox | Grid of `public/photos/`; lightbox with Esc, ←/→, swipe; focus trapped and returned to the thumbnail | B1, V5 | M | CAT-21 |
+| **B12** | Polish: reduced motion, a11y and performance pass | Reduced motion gives instant swaps and no particles; axe shows no serious issues; mobile Lighthouse LCP < 2.5 s and CLS < 0.1 | all | S | CAT-22 |
+| — | **Checkpoint C: QA full regression + Lighthouse; `CHANGELOG.md` `[Unreleased]` complete** | | | | — |
 
 Every build task is verified with:
 - `bun run build`, `bun run test` and `bunx tsc --noEmit` all pass.

@@ -46,7 +46,7 @@ Checkpoint ที่ไม่ใช่ story (ตาม `PLAN.md`): O1 หลั
 
 ## Epic: Foundation
 
-### B1 (build-order-01): ตั้งโครงโปรเจกต์ ผูก token เข้า Tailwind `@theme` และหน้าเปล่าพร้อมฟอนต์
+### B1 (build-order-01) [CAT-9]: ตั้งโครงโปรเจกต์ ผูก token เข้า Tailwind `@theme` และหน้าเปล่าพร้อมฟอนต์
 **As a** นักพัฒนา (`frontend-engineer`), **I want** โปรเจกต์ที่ build ได้ พร้อม token ของ `DESIGN.md` ใน Tailwind และหน้าเปล่า, **so that** ทุก story ถัดไปใช้ชื่อ token เดียวกับดีไซน์โดยไม่ hard-code.
 
 - Spec: `docs/spec.md` §2 (โครงหน้า), §6 (focus ring, reduced motion) · ADR-0006, 0009
@@ -67,7 +67,7 @@ Checkpoint ที่ไม่ใช่ story (ตาม `PLAN.md`): O1 หลั
 
 ## Epic: Play scene
 
-### B2 (build-order-02): เอนจินอารมณ์ (`mood`) และความรัก (`affection`) เป็นโมดูล TS ล้วน
+### B2 (build-order-02) [CAT-10]: เอนจินอารมณ์ (`mood`) และความรัก (`affection`) เป็นโมดูล TS ล้วน
 **สถานะ: เสร็จแล้ว (Done) ใน `main`** · **As a** นักพัฒนา, **I want** กฎเกมทั้งหมดอยู่ในโมดูลที่ไม่มี DOM/React และทดสอบด้วย fake timer, **so that** บั๊กเรื่องเวลาและลำดับความสำคัญถูกจับก่อนมี UI.
 
 - Spec: §3, §4 (state machine, ลำดับความสำคัญ), §7 (รูป `monet:v1`) · ADR-0008
@@ -87,7 +87,7 @@ Checkpoint ที่ไม่ใช่ story (ตาม `PLAN.md`): O1 หลั
 
 **Jira**: สร้างเป็น Story แล้วย้ายเป็น Done พร้อม comment ภาษาไทยชี้ไปที่ commits ข้างบน.
 
-### H1 (build-order-03): hook `useMonet` และ dictionary บรรทัดพูด (`th`/`en`)
+### H1 (build-order-03) [CAT-11]: hook `useMonet` และ dictionary บรรทัดพูด (`th`/`en`)
 **As a** นักพัฒนา UI, **I want** hook เดียวที่ต่อเอนจินเข้ากับ React เวลา visibility และ storage, **so that** component ทุกตัวเป็นแค่ตัวแสดงผลและส่ง event.
 
 - Spec: §4 (idle timer หยุดตอนแท็บซ่อน), §5 (คีย์ copy), §7 (persistence) · ADR-0007, 0008, 0013
@@ -105,7 +105,7 @@ Checkpoint ที่ไม่ใช่ story (ตาม `PLAN.md`): O1 หลั
 
 **Out of scope**: UI ใดๆ, ตรรกะ returning visitor/`lastVisit` (B9), ปุ่มสลับภาษา (B13). Hook อ่านและเขียนเฉพาะรูป `monet:v1` พื้นฐานตาม ADR-0007.
 
-### B3 (build-order-04): เวที (`stage`) มิเตอร์ความรัก และกล่องคำพูด แสดง `idle`
+### B3 (build-order-04) [CAT-12]: เวที (`stage`) มิเตอร์ความรัก และกล่องคำพูด แสดง `idle`
 **As a** ผู้เยี่ยมชม (`visitor`), **I want** เห็นโมเน่บนเวที พร้อมมิเตอร์ความรักและคำพูดของเธอ, **so that** รู้ทันทีว่าเธออยู่ที่นี่และเริ่มเล่นได้.
 
 - Spec: §2 (play scene, mood swap), §3 (`touch-action: none`, ≤ 70vh), §4 (ตาราง mood, alt text), §6 (aria-live, `role="meter"`, alt) · ADR-0005
@@ -125,7 +125,7 @@ Checkpoint ที่ไม่ใช่ story (ตาม `PLAN.md`): O1 หลั
 
 ## Epic: Petting
 
-### B4 (build-order-05): ลูบหัวและเกาคางแล้วโมเน่มีความสุข (`happy`)
+### B4 (build-order-05) [CAT-13]: ลูบหัวและเกาคางแล้วโมเน่มีความสุข (`happy`)
 **As a** ผู้เยี่ยมชม, **I want** ลูบหัวและเกาคางด้วยการลากหรือกดปุ่ม, **so that** โมเน่มีความสุขและความรักเพิ่ม.
 
 - Spec: §3.1 (hit zones, chips, input, rules, feedback), §4 (`happy` exit), §6 (keyboard, tab order) · Glossary: ลูบ (`stroke`), จุดสัมผัส (`hit zone`), ชิปโซน (`zone chip`)
@@ -141,7 +141,7 @@ Checkpoint ที่ไม่ใช่ story (ตาม `PLAN.md`): O1 หลั
 
 **Out of scope**: โซน `belly` และ belly trap (B5), เสียง purr (B9), ขนมและของเล่น. ลูบด้วยการลากขณะถือขนมหรือไม้ล่อไม่นับเป็นลูบ.
 
-### B5 (build-order-06): กับดักพุง (`belly trap`) แล้วโมเน่หงุดหงิด (`annoyed`)
+### B5 (build-order-06) [CAT-14]: กับดักพุง (`belly trap`) แล้วโมเน่หงุดหงิด (`annoyed`)
 **As a** ผู้เยี่ยมชม, **I want** ลูบพุงได้นิดหน่อยก่อนที่เธอจะคว้ามือ, **so that** ได้เจอพฤติกรรมจริงของโมเน่ที่ชอบนอนหงายแต่ห้ามลูบพุงนาน.
 
 - Spec: §3.1 rules (belly), §4 (`annoyed` 4 s), §5 (`happy.belly`, `annoyed`, `annoyed.locked`) · Glossary: กับดักพุง (`belly trap`), ความทนพุง (`belly tolerance`)
@@ -161,7 +161,7 @@ Checkpoint ที่ไม่ใช่ story (ตาม `PLAN.md`): O1 หลั
 
 ## Epic: Feeding & Toys
 
-### B6 (build-order-07): ให้ขนม (`treat`) พร้อมโควตา 3 ชิ้นต่อ 10 นาที
+### B6 (build-order-07) [CAT-15]: ให้ขนม (`treat`) พร้อมโควตา 3 ชิ้นต่อ 10 นาที
 **As a** ผู้เยี่ยมชม, **I want** ลากขนมไปที่เวทีหรือกดปุ่มให้ขนม, **so that** โมเน่กินอย่างมีความสุข.
 
 - Spec: §3.2, §4 (`eating` 3 s → `happy` 3 s), §5 (`eating`, `feed.empty`, `btn.treat`, `btn.treat.disabled`) · Glossary: ขนม (`treat`)
@@ -176,7 +176,7 @@ Checkpoint ที่ไม่ใช่ story (ตาม `PLAN.md`): O1 หลั
 
 **Out of scope**: เก็บ timestamp ขนมใน `localStorage` ข้ามการรีโหลด (B9), เสียง.
 
-### B7 (build-order-08): เล่นของเล่น: ปอมปอม (`pompom`) และไม้ล่อ (`wand`)
+### B7 (build-order-08) [CAT-16]: เล่นของเล่น: ปอมปอม (`pompom`) และไม้ล่อ (`wand`)
 **As a** ผู้เยี่ยมชม, **I want** โยนปอมปอมและแกว่งไม้ล่อ, **so that** โมเน่ซนและเล่นด้วย.
 
 - Spec: §3.3, §4 (`curious`, `play-pompom`, `play-wand`), §5 (`curious`, `play-pompom`, `play-wand`, `btn.pompom`, `btn.wand`) · Glossary: ของเล่น (`toy`), แกว่ง (`wiggle`)
@@ -191,7 +191,7 @@ Checkpoint ที่ไม่ใช่ story (ตาม `PLAN.md`): O1 หลั
 
 **Out of scope**: เสียง, ของเล่นหรือขนมเพิ่ม (spec §8).
 
-### B8 (build-order-09): เงียบ 45 วินาทีแล้วหาวและหลับ ความรักลดลง และช่วงสูงสุด (`peak moment`)
+### B8 (build-order-09) [CAT-17]: เงียบ 45 วินาทีแล้วหาวและหลับ ความรักลดลง และช่วงสูงสุด (`peak moment`)
 **As a** ผู้เยี่ยมชม, **I want** เห็นโมเน่ง่วงเมื่อเงียบไปนาน และหลับอย่างไว้ใจเมื่อความรักเต็ม, **so that** จบการเล่นด้วยความรู้สึกอบอุ่น.
 
 - Spec: §4 (`yawn`, `sleeping`, ลำดับ transition, idle line trigger, affection meter, peak), §5 (`yawn`, `sleeping`, `woken`, `peak`, `idle`) · Glossary: ความรัก (`affection`), ช่วงสูงสุด (`peak moment`)
@@ -210,7 +210,7 @@ Checkpoint ที่ไม่ใช่ story (ตาม `PLAN.md`): O1 หลั
 
 ## Epic: Persistence & Language
 
-### B9 (build-order-10): จำข้อมูลผู้เยี่ยมชม ต้อนรับกลับมา และสวิตช์เสียง
+### B9 (build-order-10) [CAT-18]: จำข้อมูลผู้เยี่ยมชม ต้อนรับกลับมา และสวิตช์เสียง
 **As a** ผู้เยี่ยมชมที่กลับมา, **I want** โมเน่จำความรัก ขนมที่ให้ไป และทักทายฉัน, **so that** การกลับมาเล่นมีความหมาย.
 
 - Spec: §7 (persistence, `lastVisit`, returning visitor), §6 (sound muted by default), §3.1 (purr), §5 (`welcome.back`, `btn.sound.on`/`btn.sound.off`) · ADR-0007 · Glossary: ผู้เยี่ยมชมที่กลับมา (`returning visitor`)
@@ -227,7 +227,7 @@ Checkpoint ที่ไม่ใช่ story (ตาม `PLAN.md`): O1 หลั
 
 **หมายเหตุ**: ไฟล์เสียง purr ยังไม่มีใน `DESIGN.md` — ถ้าไม่มีไฟล์ให้ `frontend-engineer` แจ้ง lead ก่อน (ไม่สร้างเสียงเอง).
 
-### B13 (build-order-11): ปุ่มสลับภาษา (`language toggle`) ไทย/อังกฤษ
+### B13 (build-order-11) [CAT-19]: ปุ่มสลับภาษา (`language toggle`) ไทย/อังกฤษ
 **As a** ผู้เยี่ยมชมที่อ่านอังกฤษ, **I want** สลับภาษาได้ด้วยปุ่มเดียว, **so that** เข้าใจคำพูดและปุ่มทั้งหมด.
 
 - Spec: §2 (ตำแหน่งปุ่ม), §5 (`btn.lang`, `btn.lang.aria` และ copy ทั้งสองภาษา), §6 (language toggle, screen readers), §7 (`lang`) · ADR-0013 · Glossary: ภาษา (`locale`), ปุ่มสลับภาษา (`language toggle`)
@@ -247,7 +247,7 @@ Checkpoint ที่ไม่ใช่ story (ตาม `PLAN.md`): O1 หลั
 
 ## Epic: Page sections
 
-### B10 (build-order-12): Hero, About และ footer
+### B10 (build-order-12) [CAT-20]: Hero, About และ footer
 **As a** ผู้เยี่ยมชม, **I want** เห็นโมเน่ทันทีที่เปิดและอ่านเรื่องราวของเธอ, **so that** รู้จักเธอก่อนเริ่มเล่น.
 
 - Spec: §2 (hero, about, footer), §5 (`hero.title`, `hero.sub`, `hero.cta`, `about.title`, `about.body`)
@@ -263,7 +263,7 @@ Checkpoint ที่ไม่ใช่ story (ตาม `PLAN.md`): O1 หลั
 
 **Out of scope**: ปุ่มสลับภาษาจริง (B13 วางตำแหน่ง; B10 เว้นที่มุมขวาบน), gallery.
 
-### B11 (build-order-13): แกลเลอรี (`gallery`) และ lightbox
+### B11 (build-order-13) [CAT-21]: แกลเลอรี (`gallery`) และ lightbox
 **As a** ผู้เยี่ยมชม, **I want** ดูรูปโมเน่ทั้ง 11 รูปและขยายดู, **so that** เห็นเธอในอีกหลายมุม.
 
 - Spec: §2 (gallery), §6 (lightbox, alt text รูปแกลเลอรี), §5 (`gallery.title`, `img.error`)
@@ -283,7 +283,7 @@ Checkpoint ที่ไม่ใช่ story (ตาม `PLAN.md`): O1 หลั
 
 ## Epic: Polish & Accessibility
 
-### B12 (build-order-14): ขัดเกลา: reduced motion, a11y และประสิทธิภาพ
+### B12 (build-order-14) [CAT-22]: ขัดเกลา: reduced motion, a11y และประสิทธิภาพ
 **As a** ผู้เยี่ยมชมทุกคน, **I want** เว็บที่เร็วและใช้ได้กับทุกอุปกรณ์เสริม, **so that** ทุกคนเล่นกับโมเน่ได้.
 
 - Spec: §6 (ทั้งหมด), §2, PLAN risks (ฟอนต์, `touch-action`)
@@ -303,6 +303,5 @@ Checkpoint ที่ไม่ใช่ story (ตาม `PLAN.md`): O1 หลั
 
 ## สถานะการสร้างใน Jira
 
-- **ยังไม่ได้สร้าง**: site เดียวที่เข้าถึงได้ไม่มี project key **CAT** (มีเพียง `KAN`, `MDP`, `SAM1` ซึ่งเป็นโปรเจกต์อื่น). ไม่เดาและไม่สร้าง project เอง รอ lead/owner สร้าง project CAT (หรือระบุ key ที่ถูกต้อง) แล้วจึงสร้าง Epic และ Story ตามไฟล์นี้.
-- เมื่อสร้างได้: Epic ก่อน แล้ว Story ที่มี `parent` = Epic, ใส่ label `build-order-NN`, B2 ย้ายเป็น Done พร้อม comment ภาษาไทยชี้ไป `0d5267a` และ `09f0944`.
-- ตาราง task ใน `PLAN.md` ยังไม่ได้ใส่ Jira keys เพราะยังไม่มี key.
+- สร้างแล้วใน project **CAT**: Epic CAT-1 ถึง CAT-8, Story CAT-9 ถึง CAT-22 (key อยู่ในหัวข้อ story ด้านบน; label `build-order-NN`).
+- บอร์ดมีสถานะ To Do / In Progress / Done เท่านั้น (ไม่มี In Review). Story ที่ผ่าน `code-reviewer` แล้วแต่ QA ยังไม่รัน ให้คงเป็น In Progress.
