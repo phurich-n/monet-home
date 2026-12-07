@@ -1,5 +1,148 @@
 @import "tailwindcss";
 
-/* โทเคนทั้งหมดต้องมาจาก DESIGN.md (ADR-0009) หลัง visual-designer เผยแพร่แล้ว ห้ามเดาค่าเอง */
-@theme {
+/*
+ * โทเคนทั้งหมดมาจาก DESIGN.md §2 ชื่อตรงกันทุกตัว (ADR-0009)
+ * static = ให้ตัวแปรถูกปล่อยออกมาครบแม้ยังไม่มี component ใช้ (Tailwind ปกติตัดตัวที่ไม่ได้ใช้ทิ้ง)
+ */
+@theme static {
+  /* 2.1 สี primitive */
+  --color-paper: #fff8ec;
+  --color-paper-deep: #efe3cc;
+  --color-ink: #2b2118;
+  --color-ink-muted: #6b5a4b;
+  --color-caramel: #e08a3c;
+  --color-caramel-deep: #8a4a12;
+  --color-sakura: #f7b6c8;
+  --color-sky: #bfe3f2;
+  --color-lemon: #ffe066;
+  --color-matcha: #b9d98a;
+  --color-eye: #c9c84a;
+  --color-scrim: rgb(43 33 24 / 0.8);
+
+  /* 2.3 ฟอนต์และขนาดตัวอักษร */
+  --font-display: "Mali", "Itim", ui-rounded, sans-serif;
+  --font-body: "IBM Plex Sans Thai", ui-sans-serif, sans-serif;
+  --font-deco: "Zen Maru Gothic", sans-serif;
+
+  --text-hero: clamp(3.5rem, 14vw, 6.5rem);
+  --text-hero--line-height: 1.1;
+  --text-h1: clamp(2rem, 6vw, 2.75rem);
+  --text-h1--line-height: 1.2;
+  --text-h2: 1.5rem;
+  --text-h2--line-height: 1.3;
+  --text-bubble: 1.125rem;
+  --text-bubble--line-height: 1.5;
+  --text-body: 1rem;
+  --text-body--line-height: 1.7;
+  --text-button: 1rem;
+  --text-button--line-height: 1.25;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.5;
+  --text-deco: 1.25rem;
+  --text-deco--line-height: 1.2;
+
+  /* 2.4 ระยะห่าง (gutter และ section เปลี่ยนค่าที่ >= 768px ด้านล่าง) */
+  --spacing: 0.25rem;
+  --spacing-tap: 2.75rem;
+  --spacing-gutter: 1rem;
+  --spacing-stack: 0.75rem;
+  --spacing-chip-x: 1.25rem;
+  --spacing-section: 5rem;
+  --spacing-card: 1.25rem;
+
+  /* 2.5 มุมโค้งและเงา */
+  --radius-pill: 9999px;
+  --radius-bubble: 1.5rem;
+  --radius-card: 1.5rem;
+  --radius-stage: 2rem;
+  --radius-photo: 1.25rem;
+  --shadow-sticker: 3px 3px 0 0 var(--color-ink);
+  --shadow-sticker-lg: 5px 5px 0 0 var(--color-ink);
+  --shadow-sticker-pressed: 1px 1px 0 0 var(--color-ink);
+
+  /* 2.6 การเคลื่อนไหว */
+  --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-pop: pop 200ms var(--ease-pop) both;
+  --animate-bubble-in: bubble-in 250ms var(--ease-soft) both;
+  --animate-heart-float: heart-float 900ms var(--ease-soft) forwards;
+
+  @keyframes pop {
+    from { transform: scale(0.94); }
+    to { transform: scale(1); }
+  }
+  @keyframes bubble-in {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes heart-float {
+    from { opacity: 1; transform: translateY(0) scale(0.8); }
+    to { opacity: 0; transform: translateY(-48px) scale(1.1); }
+  }
+}
+
+/* 2.2 semantic: inline เพื่อให้ utility อ้าง var() ของ primitive ตรงๆ */
+@theme static inline {
+  --color-bg: var(--color-paper);
+  --color-surface: var(--color-paper);
+  --color-surface-pressed: var(--color-paper-deep);
+  --color-text: var(--color-ink);
+  --color-text-muted: var(--color-ink-muted);
+  --color-border: var(--color-ink);
+  --color-accent: var(--color-caramel);
+  --color-highlight: var(--color-lemon);
+  --color-stage: var(--color-sakura);
+  --color-stage-alt: var(--color-sky);
+  --color-heart: var(--color-sakura);
+  --color-focus: var(--color-ink);
+  --color-overlay: var(--color-scrim);
+}
+
+/* ตัวแปรธรรมดานอก namespace ของ Tailwind (DESIGN.md §2.4, 2.5, 2.6) */
+:root {
+  --border-width-ink: 2px;
+  --border-width-ink-thin: 1.5px;
+  --duration-fast: 150ms;
+  --duration-pop: 200ms;
+  --duration-slow: 250ms;
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --spacing-gutter: 1.5rem;
+    --spacing-section: 7rem;
+  }
+}
+
+/* reduced motion: ปิด animation ที่ระดับตัวแปร และ transition เป็น 0ms (DESIGN.md §2.6) */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --animate-pop: none;
+    --animate-bubble-in: none;
+    --animate-heart-float: none;
+    --duration-fast: 0ms;
+    --duration-pop: 0ms;
+    --duration-slow: 0ms;
+  }
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0ms !important;
+  }
+}
+
+@layer base {
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+  }
+
+  /* วงแหวนโฟกัสระดับ global (DESIGN.md §3 Common) */
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
 }

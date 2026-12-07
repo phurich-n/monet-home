@@ -7,7 +7,7 @@ const root = document.getElementById("root");
 if (root) {
   createRoot(root).render(
     <StrictMode>
-      <main className="min-h-screen" />
+      <main className="min-h-screen bg-bg text-text font-body" />
     </StrictMode>,
   );
 }
