@@ -439,3 +439,29 @@ describe("persistence glue", () => {
     expect(run()).toEqual(run());
   });
 });
+
+describe("idle line", () => {
+  it("is not said on first load", () => {
+    expect(make().line).toBeNull();
+  });
+
+  it("is said each time she returns to idle from another mood", () => {
+    const s = send(make(), treat, 0);
+    expect(send(s, tick, 3000).line?.key).toBe("eating"); // eating → happy ไม่พูด idle
+    const back = send(s, tick, 6000);
+    expect(back.mood).toBe("idle");
+    expect(back.line?.key).toBe("idle");
+  });
+
+  it("keeps the woken line when curious ends in idle", () => {
+    const woke = send(send(make(), tick, C.idleToYawnMs + C.yawnMs), { type: "activity" }, 100_000);
+    const idle = send(woke, tick, 100_000 + 1500);
+    expect(idle.mood).toBe("idle");
+    expect(idle.line?.key).toBe("woken");
+  });
+
+  it("is not repeated when input only restarts the idle timer", () => {
+    const s = send(make(), { type: "activity" }, 1000);
+    expect(s.line).toBeNull();
+  });
+});

@@ -167,7 +167,10 @@ function enter(
   const d = AFTER[mood];
   const ms = opts.ms ?? d.ms;
   const then = opts.then ?? d.then;
-  const line = opts.line === undefined ? d.line : opts.line;
+  // กลับเข้า idle จาก mood อื่นพูด line idle (spec §4) แต่ไม่ใช่จาก curious: นั่นคือปลุก/ทักทาย
+  // ที่ line woken / welcome.back ต้องค้างอยู่ และตอนเริ่มหน้า (s.mood เป็น idle อยู่แล้ว) ก็ไม่พูด
+  const returnsToIdle = mood === "idle" && s.mood !== "idle" && s.mood !== "curious";
+  const line = opts.line === undefined ? (returnsToIdle ? "idle" : d.line) : opts.line;
 
   let next: MonetState = { ...s, mood, timer: null };
   if (ms !== null && then !== null) {
