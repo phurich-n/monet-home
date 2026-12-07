@@ -6,16 +6,16 @@ Last updated: 2026-12-07
 
 ## Where we are
 - Owner said: run the whole pipeline to the end without stopping at owner gates. **Production deploy still needs an explicit owner OK.**
-- Done and on `main` (pushed): B1..B9, B13 (CAT-9..19), all QA-passed. Purr file missing: owner must supply `public/assets/sound/purr.mp3`.
+- Done and on `main` (pushed): B1..B10, B13 (CAT-9..20), all QA-passed. Purr file missing: owner must supply `public/assets/sound/purr.mp3`. footer.line copy is a lead placeholder in spec §5 (owner may change).
 - Board statuses: To Do / In Progress / Done only (no In Review). Transitions: 11 / 21 / 31.
 - Rules: Thai Jira + code comments; commits `Refs: CAT-<n>`, branch `feature/cat-<n>-<slug>`; `modern-web-guidance` mandatory for HTML/CSS/client JS.
 - Sandbox: engineer subagents cannot run git in the main checkout, so the lead does the ff-merge + push after QA passes, then removes the worktree and branch.
 
 ## In flight
-- B10 CAT-20 (hero, about, footer) next: move language toggle into hero, keep it first in tab order. Also <title>/meta follow locale (B12).
+- B11 CAT-21 (gallery + lightbox) next. B12 must: <title>/meta description per locale, #play accessible name + focus ring (needs play.title copy in spec), robots.txt, og:image absolute, hero alt duplicates stage image (owner confirm).
 
 ## Next actions (in order)
-1. B10 CAT-20, B11 CAT-21, B12 CAT-22, then release preview.
+1. B11 CAT-21, B12 CAT-22, then release preview.
 2. `release-engineer`: preview only. Fix before deploy: meta description, robots.txt, absolute `og:image` URL.
 
 ## Carry-over notes
